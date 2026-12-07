@@ -24,7 +24,11 @@ h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
 h3{font-size:21px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--holly);color:#f2f6f1}
+.top{background:var(--holly) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round' opacity='.07'%3E%3Cg transform='translate(30 34)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-11 3-8M-3 8 0 11 3 8'/%3E%3C/g%3E%3Cg transform='translate(112 96) scale(.7)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-11 3-8M-3 8 0 11 3 8'/%3E%3C/g%3E%3Cg transform='translate(58 132) scale(.5)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='140' cy='22' r='1.6' fill='%23ffffff' opacity='.12'/%3E%3Ccircle cx='86' cy='60' r='1.2' fill='%23ffffff' opacity='.1'/%3E%3Ccircle cx='16' cy='100' r='1.4' fill='%23ffffff' opacity='.1'/%3E%3C/svg%3E");color:#f2f6f1;position:relative}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(-45deg,#c8243c 0 10px,#f7f3ea 10px 20px)}
+.holly{width:56px;height:40px;display:block;margin-bottom:6px}
+h2::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cran);margin-left:10px;vertical-align:.18em;box-shadow:12px 0 0 color-mix(in srgb,var(--cran) 55%,transparent)}
+footer{background:var(--holly) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round' opacity='.07'%3E%3Cg transform='translate(30 34)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-11 3-8M-3 8 0 11 3 8'/%3E%3C/g%3E%3Cg transform='translate(112 96) scale(.7)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-11 3-8M-3 8 0 11 3 8'/%3E%3C/g%3E%3Cg transform='translate(58 132) scale(.5)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='140' cy='22' r='1.6' fill='%23ffffff' opacity='.12'/%3E%3Ccircle cx='86' cy='60' r='1.2' fill='%23ffffff' opacity='.1'/%3E%3Ccircle cx='16' cy='100' r='1.4' fill='%23ffffff' opacity='.1'/%3E%3C/svg%3E");color:#c9dccf!important;border:0!important}
 .top .sub{color:#c9dccf;margin:8px 0 0}
 .hd{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between}
 .ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
@@ -112,6 +116,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
  <div class="wrap">
   <div class="hd">
    <div>
+    <svg class="holly" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 26c-4-9-14-12-24-10 3 3 2 6 6 7-3 2-2 5-6 7 9 2 18 0 24-4z" fill="#2f8a57"/><path d="M30 26c-4-9-14-12-24-10" fill="none" stroke="#9bdcb2" stroke-width="1.2" opacity=".6"/><path d="M34 26c4-9 14-12 24-10-3 3-2 6-6 7 3 2 2 5 6 7-9 2-18 0-24-4z" fill="#246f45"/><circle cx="27" cy="30" r="5" fill="#d6283f"/><circle cx="36" cy="31" r="5" fill="#c21f36"/><circle cx="31.5" cy="23.5" r="5" fill="#e0334a"/><circle cx="30" cy="22" r="1.4" fill="#fff" opacity=".7"/><circle cx="25.5" cy="28.5" r="1.2" fill="#fff" opacity=".6"/></svg>
     <h1>Christmas roast for 14</h1>
     <p class="sub">Sunday 13 December · 11 meat eaters, 2 veggies, 1 vegan<span id="latemsg"></span></p>
    </div>
@@ -139,7 +144,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <main>
 <section class="band" id="dishes"><div class="wrap">
  <h2>Pick a dish to see its timeline</h2>
- <p class="lede">Every side is vegan unless tagged. Roast in oil, use vegan butter and maple, and only the meat, pigs in blankets, Yorkshires, cauliflower cheese and meat gravy need keeping apart.</p>
+ <p class="lede">Every side is vegan unless tagged. Roast in oil, use vegan butter and maple, and only the meat, pigs in blankets, Yorkshires, cauliflower cheese, stuffing and meat gravy need keeping apart.</p>
  <div class="chips" id="chips"></div>
  <div class="panel" id="panel" hidden></div>
 </div></section>
@@ -189,7 +194,7 @@ const D={
  cab:{n:'Red cabbage',t:'vg',q:'1 large red cabbage, about 1.2kg',w:'Hob, reheat',help:1,note:'Braise with 2 grated apples, an onion, red wine vinegar, brown sugar and a pinch of cinnamon or cloves, in oil or vegan butter. Better made a day or two ahead.'},
  cauli:{n:'Cauliflower cheese',t:'v',q:'2 large cauliflowers, 1L whole milk, 350g mature cheddar',w:'Main oven, then top oven',help:1,note:'75g butter, 75g flour, 900ml milk, 250g cheddar in the sauce and 75g on top, 1 tsp English mustard, nutmeg, optional 30g breadcrumbs. Needs a 30×40cm dish. Vegetarian, not vegan.'},
  pigs:{n:'Pigs in blankets',t:'meat',q:'3 packs of 12',w:'Air fryer, 2 batches',help:1,note:'Fiddly to wrap, so a good job to hand off. Kept warm in the top oven.'},
- stuff:{n:'Stuffing balls',t:'vg',q:'2 boxes of stuffing mix',w:'Top oven',help:1,note:'Many boxed mixes are vegan, but check the label.'},
+ stuff:{n:'Sage & red onion stuffing',t:'v',q:'3 × Tesco Finest Sage & Red Onion Stuffing 130g (6 servings a pack)',w:'Top oven, in a dish',note:'Made up with boiling water as the pack says, then baked in a dish. Labelled vegetarian, not vegan. The ingredients look plant-based (breadcrumbs, olive oil, onion, sage, garlic), so check the pack, or ask the vegan guest, before they have it. Use vegan butter or oil in the dish to keep it that way.'},
  nut:{n:'Nut roast',t:'vg',q:'1 loaf, homemade or bought',w:'Top oven, reheat',help:1,note:'Vegan, so all three non-meat eaters can have it. A good one to give to the vegan or a veggie to make.'},
  york:{n:'Homemade Yorkshires',t:'v',q:'24 homemade: 12 eggs, 420g plain flour, 600ml milk',w:'Top oven, two rounds of 12 while the meat roasts, crisped up in the main oven in the last 5 minutes',note:'Baked in the top oven near the start of the roast, while it\'s free, then reheated once the potatoes come out. That keeps the main oven door free for turning potatoes. Batter made Saturday: it\'s better after a night in the fridge.'},
  vyork:{n:'Frozen Yorkshires',t:'v',q:'2 packs, as backup',w:'Main oven, last 5 minutes, with the homemade ones',note:'Backup in case the homemade ones flop or run short. Like the homemade ones they contain egg and milk, so they\'re veggie but not vegan.'},
@@ -239,7 +244,8 @@ const S=[
  {at:-65,d:'pot',x:'Potatoes into the hot oil, roll to coat, one tray on each of two shelves, leaving the third for parsnips. About an hour.'},
  {at:-55,d:'pigs',x:'Top oven on at 180°C fan, ready to keep things warm.'},
  {at:-48,d:'pigs',x:'Pigs in blankets, batch 1: air fryer 200°C, 12–14 minutes, shake halfway. Into the top oven.'},
- {at:-45,d:'stuff',x:'Stuffing balls into the top oven, about 30 minutes.'},
+ {at:-55,d:'stuff',x:'Make up the stuffing with boiling water as the pack says, stir, leave to soak 5 minutes. Spread in a dish greased with vegan butter or oil.'},
+ {at:-45,d:'stuff',x:'Stuffing into the top oven until golden and crisp on top, about 30 minutes (check the pack time).'},
  {at:-45,d:'nut',x:'Nut roast into the top oven, covered with foil, about 30 minutes until piping hot in the middle.'},
  {at:-40,d:'pars',x:'Toss parsnips in oil and maple on their own tray, third shelf of the main oven. About 35 minutes.'},
  {at:-35,d:'cab',x:'Red cabbage into a pan on low with the lid on, or microwave it if the hob is full.'},
@@ -276,17 +282,17 @@ const G=[
 const SHOP=[
  ['Meat',[['main'],['Pigs in blankets','3 packs of 12'],['Streaky bacon','1 pack, for the crown','t']]],
  ['Veg',[['Potatoes','4kg Maris Piper or King Edward'],['Carrots','1.5kg, plus 2 for the trivet'],['Celery','2 sticks, for the trivet'],['Parsnips','1.5kg'],['Brussels sprouts','1.5kg'],['Frozen peas','1kg'],['Red cabbage','1 large (~1.2kg), 2 apples, 1 onion'],['Cauliflowers','2 large'],['Onions','6 (2 for the trivet)'],['Mushrooms','250g'],['Garlic, rosemary, thyme, lemons','']]],
- ['Veggie & vegan',[['Nut roast','1 loaf, or ingredients'],['Stuffing mix','2 boxes, check it\'s vegan'],['Bisto Vegetable Gravy Granules','190g, labelled vegan'],['Vegan butter','1 tub']]],
+ ['Veggie & vegan',[['Nut roast','1 loaf, or ingredients'],['Tesco Finest Sage & Red Onion Stuffing','3 × 130g packs'],['Bisto Vegetable Gravy Granules','190g, labelled vegan'],['Vegan butter','1 tub']]],
  ['Dairy & baking',[['Frozen Yorkshires','2 packs, backup for the homemade'],['Eggs','12'],['Whole milk','600ml for Yorkshires + 1L for cauli cheese'],['Plain flour','1kg bag'],['Mature cheddar','350g block'],['Butter','250g'],['Breadcrumbs','30g, optional']]],
  ['Cupboard',[['Vegetable or rapeseed oil','2L'],['Maple syrup','Not honey, so it stays vegan'],['Chicken and veg stock cubes',''],['Soy sauce or Marmite',''],['Red wine vinegar, brown sugar, cinnamon',''],['English mustard, nutmeg',''],['Cranberry sauce','Jar, or fresh cranberries']]],
  ['Kit to buy',[['Probe thermometer','About £10'],['Foil and baking paper','Lots'],['Air fryer liners',''],['Disposable foil trays','Backups']]]
 ];
 const KIT=[
- ['Ovens',[['2 large roasting tins','The meat (crown needs one)'],['3 large trays','2 for potatoes, 1 for parsnips'],['2 × 12-hole Yorkshire or muffin tins',''],['1 loaf tin','Nut roast'],['1 dish or tray','Stuffing balls'],['1 dish, about 30×40cm','Cauliflower cheese'],['1 tray','Pigs in blankets, kept warm']]],
+ ['Ovens',[['2 large roasting tins','The meat (crown needs one)'],['3 large trays','2 for potatoes, 1 for parsnips'],['2 × 12-hole Yorkshire or muffin tins',''],['1 loaf tin','Nut roast'],['1 oven dish','Stuffing'],['1 dish, about 30×40cm','Cauliflower cheese'],['1 tray','Pigs in blankets, kept warm']]],
  ['Hob',[['1 huge pan','Par-boiling potatoes'],['4+ peelers, knives and chopping boards','For the prep crew'],['Big bowls of cold water','Peeled potatoes and carrots wait in them'],['Pans for carrots and peas',''],['Pan for red cabbage','Or microwave it'],['2 pans for gravy','Meat and vegan, never mixed']]],
  ['Table',[['2 gravy jugs, labelled',''],['About 8 serving dishes',''],['Carving board and knife',''],['Plates, cutlery, chairs for 14',''],['V and VG labels','For dishes on the table']]]
 ];
-const JOBS=['Red cabbage (VG)','Cauliflower cheese (V)','Nut roast (VG)','Cranberry sauce (VG)','Vegan gravy, 1L+ (VG)','Stuffing balls, rolled (VG)','Pigs in blankets, wrapped raw','Hot dessert + custard','Cold dessert','Vegan dessert','Mince pies + cheeseboard','Drinks and nibbles','Sun: peel and chop potatoes','Sun: carrots, parsnips and sprouts','Sun: carving and gravy','Washing-up captain'];
+const JOBS=['Red cabbage (VG)','Cauliflower cheese (V)','Nut roast (VG)','Cranberry sauce (VG)','Vegan gravy, 1L+ (VG)','Pigs in blankets, wrapped raw','Hot dessert + custard','Cold dessert','Vegan dessert','Mince pies + cheeseboard','Drinks and nibbles','Sun: peel and chop potatoes','Sun: carrots, parsnips and sprouts','Sun: carving and gravy','Washing-up captain'];
 
 const $=id=>document.getElementById(id);
 const st={m:'t',serve:'15:00',late:0,sel:null,done:{},shop:{},who:{}};

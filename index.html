@@ -100,6 +100,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8b9
 .li span small{display:block;color:var(--mute);font-size:13px}
 .li.done span{text-decoration:line-through;color:var(--mute)}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bl{display:flex;gap:10px;align-items:center;cursor:pointer}
+.job .bl input{width:20px;height:20px;flex:none;accent-color:var(--holly)}
 .job input{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
 .btn{height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--holly);color:#fff;font-weight:600;cursor:pointer}
 :root[data-theme=dark] .btn{background:#3f8a69}
@@ -171,11 +173,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
  <h2>George’s Elves</h2>
  <p class="lede">Hand off anything that travels and reheats on the hob. Ask everyone to bring their dish oven-proof, covered, and labelled V or VG. Fill in names, then copy the list into the WhatsApp group.</p>
  <div class="cols">
-  <div id="jobs"></div>
+  <div class="box"><h3>Jobs</h3><div id="jobs"></div></div>
+  <div class="box"><h3>To bring</h3><div id="bring"></div></div>
   <div>
    <div class="tip"><b>Keep with you on the day:</b> the meat, roast potatoes, parsnips, Yorkshires, sprouts, carrots, peas and the meat gravy. They need cooking fresh or need the roasting juices.</div>
    <p><button type="button" class="btn" id="copy">Copy list for WhatsApp</button> <span id="copied" style="color:var(--mute);margin-left:8px"></span></p>
-   <div class="tip"><b>Desserts:</b> three is right for 14 after a roast. A hot one (pudding or crumble, plus custard or cream), a cold one (trifle, cheesecake or tiramisu) and a proper vegan one. Add mince pies and a cheeseboard for later.</div>
+   <div class="tip"><b>Desserts:</b> 2–3 is right for 14 after a roast, and one must be properly vegan, not just fruit. A hot one with custard and a cold one (trifle, cheesecake) cover everyone else. Tick each one off once someone's confirmed.</div>
   </div>
  </div>
 </div></section>
@@ -201,7 +204,7 @@ const D={
  mgrav:{t:'meat',q:'Stock cubes, 2 onions, roasting juices',w:'Hob',note:'Base made the day before; juices from the resting meat go in on the day.'},
  vgrav:{n:'Vegan gravy',t:'vg',q:'1L+: onions, 250g mushrooms, veg stock, soy or Marmite',w:'Hob, reheat',help:1,note:'Make plenty, meat eaters will have it too. Backup: Bisto Vegetable Gravy Granules are labelled vegan. Bisto Favourite is only labelled vegetarian.'},
  cran:{n:'Cranberry sauce',t:'vg',q:'Homemade (10 min on the hob) or a jar',w:'No heat, served cold',help:1,note:'Make any time this week.'},
- pud:{n:'Desserts',t:'mix',q:'3: hot + custard, cold, vegan. Mince pies, cheeseboard',w:'Helpers bring',help:1,note:'Give each to a different helper. Check mince pie boxes if the vegan wants one.'}
+ pud:{n:'Desserts',t:'mix',q:'2–3 desserts, one vegan. Cheese and crackers',w:'Helpers bring',help:1,note:'Give each to a different helper. Check mince pie boxes if the vegan wants one.'}
 };
 const MAIN={t:{n:'Turkey crown',q:'1 frozen crown, 3.5–4kg (serves 12–15)',w:'Main oven',note:'Breast only: cooks evenly, fits a normal tin, carves by slicing down each side of the bone. Pull at 70–72°C, it climbs to 75°C while resting.',g:'Turkey gravy'},
  c:{n:'Roast chickens',q:'3 whole chickens, about 2kg each',w:'Main oven, 2 tins',note:'A 2kg bird feeds 4–5 with all these sides, so three covers 11 meat eaters with seconds. Done at 75°C in the thickest part of the thigh.',g:'Chicken gravy'}};
@@ -292,13 +295,14 @@ const KIT=[
  ['Hob',[['1 huge pan','Par-boiling potatoes'],['4+ peelers, knives and chopping boards','For the prep crew'],['Big bowls of cold water','Peeled potatoes and carrots wait in them'],['Pans for carrots and peas',''],['Pan for red cabbage','Or microwave it'],['2 pans for gravy','Meat and vegan, never mixed']]],
  ['Table',[['2 gravy jugs, labelled',''],['About 8 serving dishes',''],['Carving board and knife',''],['Plates, cutlery, chairs for 14',''],['V and VG labels','For dishes on the table']]]
 ];
-const JOBS=['Red cabbage (VG)','Cauliflower cheese (V)','Nut roast (VG)','Cranberry sauce (VG)','Vegan gravy, 1L+ (VG)','Pigs in blankets, wrapped raw','Hot dessert + custard','Cold dessert','Vegan dessert','Mince pies + cheeseboard','Drinks and nibbles','Sun: peel and chop potatoes','Sun: carrots, parsnips and sprouts','Sun: carving and gravy','Washing-up captain'];
+const BRING=['Vegan roast (VG)','Cheese and crackers','Dessert 1: vegan (VG)','Dessert 2','Dessert 3 (optional)'];
+const JOBS=['Red cabbage (VG)','Cauliflower cheese (V)','Cranberry sauce (VG)','Vegan gravy, 1L+ (VG)','Pigs in blankets, wrapped raw','Drinks and nibbles','Sun: peel and chop potatoes','Sun: carrots, parsnips and sprouts','Sun: carving and gravy','Washing-up captain'];
 
 const $=id=>document.getElementById(id);
-const st={m:'t',serve:'15:00',late:0,sel:null,done:{},shop:{},who:{}};
+const st={m:'t',serve:'15:00',late:0,sel:null,done:{},shop:{},who:{},got:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('xmas14')||'{}'));st.sel=null}catch(e){}
 st.m='t'; // turkey crown decided
-const save=()=>{try{localStorage.setItem('xmas14',JSON.stringify({m:st.m,serve:st.serve,late:st.late,done:st.done,shop:st.shop,who:st.who}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('xmas14',JSON.stringify({m:st.m,serve:st.serve,late:st.late,done:st.done,shop:st.shop,who:st.who,got:st.got}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dish=id=>{const b=D[id]||{};if(id==='main')return Object.assign({},b,MAIN[st.m]);if(id==='mgrav')return Object.assign({},b,{n:MAIN[st.m].g});return b};
 const live=id=>id==='all'||!D[id].only||D[id].only===st.m;
@@ -360,6 +364,7 @@ function lists(){
  $('kitlist').innerHTML=KIT.map(([h,its])=>`<div class="box"><h3>${h}</h3>${its.map(i=>item('kit-'+h,i)).join('')}</div>`).join('');
 }
 function jobs(){
+ $('bring').innerHTML=BRING.map((j,i)=>`<div class="job bring"><label class="bl"><input type="checkbox" data-g="${esc(j)}" ${st.got[j]?'checked':''} aria-label="Confirmed"><span>${esc(j)}</span></label><input id="b${i}" data-j="${esc(j)}" placeholder="Who" value="${esc(st.who[j]||'')}"></div>`).join('');
  $('jobs').innerHTML=JOBS.map((j,i)=>`<div class="job"><label for="j${i}">${esc(j)}</label><input id="j${i}" data-j="${esc(j)}" placeholder="Name" value="${esc(st.who[j]||'')}"></div>`).join('');
 }
 function render(){
@@ -378,15 +383,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.dataset.k){if(t.checked)st.done[t.dataset.k]=1;else delete st.done[t.dataset.k];save();render()}
+ if(t.dataset.g){if(t.checked)st.got[t.dataset.g]=1;else delete st.got[t.dataset.g];save()}
  if(t.dataset.s){if(t.checked)st.shop[t.dataset.s]=1;else delete st.shop[t.dataset.s];save();lists()}
 });
 $('serve').addEventListener('input',e=>{if(e.target.value){st.serve=e.target.value;save();render()}});
 $('late').addEventListener('click',()=>{st.late=(st.late||0)+5;save();render()});
 $('early').addEventListener('click',()=>{st.late=Math.max(0,(st.late||0)-5);save();render()});
 $('ontime').addEventListener('click',()=>{st.late=0;save();render()});
-$('jobs').addEventListener('input',e=>{if(e.target.dataset.j){st.who[e.target.dataset.j]=e.target.value;save()}});
+$('helpers').addEventListener('input',e=>{if(e.target.dataset.j){st.who[e.target.dataset.j]=e.target.value;save()}});
 $('copy').addEventListener('click',async()=>{
- const txt='George’s Newey Roast, Sun 13 Dec, serving at '+clock(0)+'\nWho\'s doing what:\n'+JOBS.map(j=>'• '+j+': '+(st.who[j]||'?')).join('\n')+'\nPlease bring dishes oven-proof, covered and labelled V or VG.';
+ const txt='George’s Newey Roast, Sun 13 Dec, serving at '+clock(0)+'\nJobs:\n'+JOBS.map(j=>'• '+j+': '+(st.who[j]||'?')).join('\n')+'\n\nTo bring:\n'+BRING.map(j=>'• '+j+': '+(st.who[j]||'?')).join('\n')+'\n'+'\nPlease bring dishes oven-proof, covered and labelled V or VG.';
  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied'}catch(err){$('copied').textContent='Copy blocked by the browser'}
 });
 setInterval(gantt,60000);

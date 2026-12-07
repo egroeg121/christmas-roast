@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Roast Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday occasion: warm, practical, festive without fuss
+   IDEA the kitchen run-sheet pinned to the fridge, with an appliance board
+   PICTURE lanes for main oven, top oven, air fryer and hob, with every dish as a bar on the clock
+   COLOUR holly green field, white page, cranberry for meat, sage for vegan, gold for veggie
+   TYPE Young Serif titles + Figtree text
+   LAYOUT green band: title, controls, appliance board; then dishes, run sheet, shopping, kit, helpers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#18201b,#e9efe9);--mute:light-dark(#5b665f,#9fb0a5);--line:light-dark(#e3e8e4,#24332b);--card:light-dark(#f5f8f5,#13211a);--holly:#0f3d2e;--holly2:#164c3a;--cran:light-dark(#b81d36,#ff6b7d);--sage:light-dark(#2f7a4f,#7fd19c);--gold:light-dark(#9a6b00,#e8b94a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+h3{font-size:21px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--holly);color:#f2f6f1}
+.top .sub{color:#c9dccf;margin:8px 0 0}
+.hd{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:14px;color:#c9dccf}
+input,button{font:inherit;font-size:16px}
+input[type=time]{height:44px;border-radius:8px;border:1px solid #5d8a73;background:#0b2e22;color:#fff;padding:0 10px;color-scheme:dark}
+.seg{display:flex;border:1px solid #5d8a73;border-radius:8px;overflow:hidden}
+.seg button{height:44px;padding:0 14px;border:0;background:transparent;color:#dfeae2;cursor:pointer}
+.top .sub #latemsg{display:block;margin-top:6px;color:#ffd35a;font-weight:700}
+.seg button+button{border-left:1px solid #5d8a73}
+.seg button[aria-pressed=true]{background:#f2f6f1;color:var(--holly);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8b94a;outline-offset:2px}
+.board{margin-top:26px;background:var(--holly2);border-radius:12px;padding:14px 16px 10px}
+.gw{min-width:720px}
+.lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid #2b6550}
+.lane:first-child{border-top:0}
+.ln{font-weight:600;font-size:14px;color:#dfeae2}
+.rows{position:relative}
+.row{position:relative;height:30px;margin:3px 0}
+.bar{position:absolute;top:0;height:30px;border-radius:6px;border:0;padding:0 7px;font-size:13px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#10231a;transition:opacity .2s}
+.bar.meat{background:#ff9aa8}.bar.vg{background:#b7ecc8}.bar.v{background:#f3d27c}.bar.mix{background:#dfe7e2}
+.bar.dim{opacity:.25}
+.axis{position:relative;height:24px;padding-top:4px;margin-left:102px;font-size:13px;color:#c9dccf}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.grid{position:absolute;inset:0;pointer-events:none}
+.grid i{position:absolute;top:-6px;bottom:-6px;border-left:1px solid rgba(220,240,228,.28)}
+.grid i.mi{border-left:1px solid rgba(220,240,228,.1)}
+.grid .sq{position:absolute;left:0;top:-6px;bottom:-6px;background:repeating-linear-gradient(135deg,#123f30 0 6px,#164c3a 6px 12px);border-right:2px solid #3d7a61;border-radius:4px 0 0 4px}
+.axis span.end{transform:translateX(-100%)}
+.axis span:first-child{transform:none}
+.now{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #ffd35a;pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#c9dccf}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{background:var(--card)}
+.lede{color:var(--mute);margin:0 0 18px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px 6px 10px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tag{font-size:13px;font-weight:700;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.tag.meat{color:var(--cran);background:color-mix(in srgb,var(--cran) 13%,transparent)}
+.tag.vg{color:var(--sage);background:color-mix(in srgb,var(--sage) 14%,transparent)}
+.tag.v{color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent)}
+.tag.mix{color:var(--mute);background:var(--line)}
+.panel{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px}
+.panel[hidden]{display:none}
+.facts{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.x{float:right;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ph{font-family:"Young Serif",Georgia,serif;font-size:21px;margin:26px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--holly)}
+:root[data-theme=dark] .ph{border-color:#3f8a69}
+.step{display:grid;grid-template-columns:5.6em 28px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;transition:opacity .2s}
+.step.dim{opacity:.3}
+.step.done .tx{text-decoration:line-through;color:var(--mute)}
+.when{font-family:"Young Serif",Georgia,serif;font-size:20px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.when small{display:block;font-family:Figtree,sans-serif;font-size:13px;color:var(--mute)}
+.step input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--holly)}
+.tx b{font-weight:600}
+.tx .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13px;color:var(--mute);align-items:center}
+.dl{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 28px}
+.box{border-top:2px solid var(--holly);padding-top:10px}
+:root[data-theme=dark] .box{border-color:#3f8a69}
+.box h3{margin-bottom:8px}
+.li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.li input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--holly)}
+.li span small{display:block;color:var(--mute);font-size:13px}
+.li.done span{text-decoration:line-through;color:var(--mute)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.job input{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.btn{height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--holly);color:#fff;font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{background:#3f8a69}
+.tip{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px}
+.tip b{font-weight:700}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:4.6em 26px minmax(0,1fr);gap:4px 8px}.when{font-size:18px}.job{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar,.step{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>Christmas roast for 14</h1>
+    <p class="sub">Sunday 13 December · 11 meat eaters, 2 veggies, 1 vegan<span id="latemsg"></span></p>
+   </div>
+   <div class="ctl">
+    <label for="serve">Planned serving<input type="time" id="serve" value="15:00" step="300"></label>
+    <div><div style="font-size:14px;color:#c9dccf;margin-bottom:4px">Running late?</div>
+     <div class="seg" role="group" aria-label="Running late">
+      <button type="button" id="late">+5 min</button>
+      <button type="button" id="early" aria-label="Take 5 minutes off">−5</button>
+      <button type="button" id="ontime">Reset</button>
+     </div></div>
+   </div>
+  </div>
+  <div class="board scroll" style="overflow-x:auto">
+   <div class="gw" id="gantt"></div>
+  </div>
+  <div class="key"><span><b style="background:#ff9aa8"></b>Meat</span><span><b style="background:#f3d27c"></b>Vegetarian</span><span><b style="background:#b7ecc8"></b>Vegan</span><span>Hatched area: the long early roast, squashed so the busy last hour is easier to read</span><span>Tap any bar for that dish's timings</span></div>
+ </div>
+</header>
+
+<nav class="nav"><div class="wrap scroll">
+ <a href="#dishes">Dishes</a><a href="#sheet">Run sheet</a><a href="#shop">Shopping</a><a href="#kit">Dishes &amp; kit</a><a href="#helpers">Helpers</a>
+</div></nav>
+
+<main>
+<section class="band" id="dishes"><div class="wrap">
+ <h2>Pick a dish to see its timeline</h2>
+ <p class="lede">Every side is vegan unless tagged. Roast in oil, use vegan butter and maple, and only the meat, pigs in blankets, Yorkshires, cauliflower cheese and meat gravy need keeping apart.</p>
+ <div class="chips" id="chips"></div>
+ <div class="panel" id="panel" hidden></div>
+</div></section>
+
+<section class="band" id="sheet" style="padding-top:0"><div class="wrap">
+ <h2>Run sheet</h2>
+ <p class="lede" id="sheetlede">From this week to the moment it hits the table. Tick steps off as you go; ticks stay on this device.</p>
+ <div id="steps"></div>
+</div></section>
+
+<section class="band" id="shop" style="background:var(--card)"><div class="wrap">
+ <h2>Shopping list</h2>
+ <p class="lede">Big shop on Thursday 10th. Fridge space is the real problem: a cool box or cold garage is fine for veg and drinks in December.</p>
+ <div class="cols" id="shoplist"></div>
+</div></section>
+
+<section class="band" id="kit"><div class="wrap">
+ <h2>Oven dishes and kit</h2>
+ <p class="lede">Measure the top oven first: big trays often don't fit. Disposable foil trays are cheap backups.</p>
+ <div class="cols" id="kitlist"></div>
+</div></section>
+
+<section class="band" id="helpers" style="background:var(--card)"><div class="wrap">
+ <h2>Who's doing what</h2>
+ <p class="lede">Hand off anything that travels and reheats on the hob. Ask everyone to bring their dish oven-proof, covered, and labelled V or VG. Fill in names, then copy the list into the WhatsApp group.</p>
+ <div class="cols">
+  <div id="jobs"></div>
+  <div>
+   <div class="tip"><b>Keep with you on the day:</b> the meat, roast potatoes, parsnips, Yorkshires, sprouts, carrots, peas and the meat gravy. They need cooking fresh or need the roasting juices.</div>
+   <p><button type="button" class="btn" id="copy">Copy list for WhatsApp</button> <span id="copied" style="color:var(--mute);margin-left:8px"></span></p>
+   <div class="tip"><b>Desserts:</b> three is right for 14 after a roast. A hot one (pudding or crumble, plus custard or cream), a cold one (trifle, cheesecake or tiramisu) and a proper vegan one. Add mince pies and a cheeseboard for later.</div>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Defrost rule from the Food Standards Agency: in the fridge, about 10–12 hours per kg, no ice left before cooking. Cook to 75°C in the thickest part (pull a crown at 70–72°C and let it climb while it rests). Turkey times are approximate: follow the pack.</div></footer>
+
+<script>
+{
+const D={
+ main:{t:'meat',help:0},
+ pot:{n:'Roast potatoes',t:'vg',q:'4kg Maris Piper or King Edward',w:'Peeled and par-boiled on the day, then main oven, 2 large trays',note:'About 285g a head. Roasted in oil, not goose fat, so everyone can have them. Leftovers never go to waste.'},
+ pars:{n:'Maple parsnips',t:'vg',q:'1.5kg',w:'Main oven, own tray on the third shelf',note:'Maple syrup, not honey, keeps them vegan. Their own tray so the potatoes aren\'t crowded and stay crisp.'},
+ carr:{n:'Carrots',t:'vg',q:'1.5kg',w:'Hob',note:'Boiled, then tossed in vegan butter and pepper.'},
+ spr:{n:'Brussels sprouts',t:'vg',q:'1.5kg',w:'Air fryer',note:'Halved and air-fried so they crisp rather than go soggy.'},
+ peas:{n:'Peas',t:'vg',q:'1kg frozen',w:'Hob',note:'Three minutes at the very end.'},
+ cab:{n:'Red cabbage',t:'vg',q:'1 large red cabbage, about 1.2kg',w:'Hob, reheat',help:1,note:'Braise with 2 grated apples, an onion, red wine vinegar, brown sugar and a pinch of cinnamon or cloves, in oil or vegan butter. Better made a day or two ahead.'},
+ cauli:{n:'Cauliflower cheese',t:'v',q:'2 large cauliflowers, 1L whole milk, 350g mature cheddar',w:'Main oven, then top oven',help:1,note:'75g butter, 75g flour, 900ml milk, 250g cheddar in the sauce and 75g on top, 1 tsp English mustard, nutmeg, optional 30g breadcrumbs. Needs a 30×40cm dish. Vegetarian, not vegan.'},
+ pigs:{n:'Pigs in blankets',t:'meat',q:'3 packs of 12',w:'Air fryer, 2 batches',help:1,note:'Fiddly to wrap, so a good job to hand off. Kept warm in the top oven.'},
+ stuff:{n:'Stuffing balls',t:'vg',q:'2 boxes of stuffing mix',w:'Top oven',help:1,note:'Many boxed mixes are vegan, but check the label.'},
+ nut:{n:'Nut roast',t:'vg',q:'1 loaf, homemade or bought',w:'Top oven, reheat',help:1,note:'Vegan, so all three non-meat eaters can have it. A good one to give to the vegan or a veggie to make.'},
+ york:{n:'Homemade Yorkshires',t:'v',q:'24 homemade: 12 eggs, 420g plain flour, 600ml milk',w:'Top oven, two rounds of 12 while the meat roasts, crisped up in the main oven in the last 5 minutes',note:'Baked in the top oven near the start of the roast, while it\'s free, then reheated once the potatoes come out. That keeps the main oven door free for turning potatoes. Batter made Saturday: it\'s better after a night in the fridge.'},
+ vyork:{n:'Frozen Yorkshires',t:'mix',q:'2 packs, one of them vegan',w:'Main oven, last 5 minutes, with the homemade ones',note:'Backup in case the homemade ones flop or run short. Make one pack vegan so your vegan guest has some: most frozen Yorkshires contain egg and milk.'},
+ mgrav:{t:'meat',q:'Stock cubes, 2 onions, roasting juices',w:'Hob',note:'Base made the day before; juices from the resting meat go in on the day.'},
+ vgrav:{n:'Vegan gravy',t:'vg',q:'1L+: onions, 250g mushrooms, veg stock, soy or Marmite',w:'Hob, reheat',help:1,note:'Make plenty, meat eaters will have it too. Backup: Bisto Vegetable Gravy Granules are labelled vegan. Bisto Favourite is only labelled vegetarian.'},
+ cran:{n:'Cranberry sauce',t:'vg',q:'Homemade (10 min on the hob) or a jar',w:'No heat, served cold',help:1,note:'Make any time this week.'},
+ pud:{n:'Desserts',t:'mix',q:'3: hot + custard, cold, vegan. Mince pies, cheeseboard',w:'Helpers bring',help:1,note:'Give each to a different helper. Check mince pie boxes if the vegan wants one.'}
+};
+const MAIN={t:{n:'Turkey crown',q:'1 frozen crown, 3.5–4kg (serves 12–15)',w:'Main oven',note:'Breast only: cooks evenly, fits a normal tin, carves by slicing down each side of the bone. Pull at 70–72°C, it climbs to 75°C while resting.',g:'Turkey gravy'},
+ c:{n:'Roast chickens',q:'3 whole chickens, about 2kg each',w:'Main oven, 2 tins',note:'A 2kg bird feeds 4–5 with all these sides, so three covers 11 meat eaters with seconds. Done at 75°C in the thickest part of the thigh.',g:'Chicken gravy'}};
+// Steps: at = label (week / friday) or minutes before serving (number). m = only for t(urkey) or c(hicken)
+const S=[
+ {p:'wk',at:'Tue 8',d:'all',x:'Count cutlery: knives, forks, dessert spoons, plus serving spoons for every dish.'},
+ {p:'wk',at:'Tue 8',d:'all',x:'Count seats and tables for 14. Borrow whatever you\'re short of.'},
+ {p:'wk',at:'Tue 8',d:'all',x:'Count trays, tins and oven dishes against the kit list, and check they fit the ovens.'},
+ {p:'wk',at:'Thu 10',d:'all',x:'Big shop. Clear fridge shelves; set up a cool box or the garage for veg and drinks.'},
+ {p:'wk',at:'Fri 11',sub:'morning',d:'main',m:'t',x:'Crown into the fridge to defrost, bottom shelf, in a tin to catch drips. About 2 days at 10–12 hours per kg.'},
+ {p:'wk',at:'Sat 12',d:'cab',x:'Make the red cabbage. It tastes better the next day.'},
+ {p:'wk',at:'Sat 12',d:'york',x:'Make the Yorkshire batter (12 eggs, 420g plain flour, 600ml milk), cover, fridge overnight.'},
+ {p:'wk',at:'Sat 12',d:'all',x:'Get all the trays, tins and serving dishes out, washed and ready.'},
+  {at:-240,d:'all',x:'Clear the worktops, empty the dishwasher and set up a carving board with a tray under it for juices.'},
+ {at:-225,d:'main',m:'t',x:'Crown out of the fridge. Main oven to 170°C fan.'},
+ {at:-225,d:'main',m:'t',x:'Helpers: make the trivet. 2 onions in thick slices (skins on is fine), 2 carrots and 2 celery sticks in big chunks, a garlic bulb halved across, a few sprigs of thyme. Spread over the tin in one layer.'},
+ {at:-205,d:'main',m:'t',x:'Butter the crown, lay streaky bacon over the top and sit it on the veg. Pour about 300ml water or stock around it (not over it) so the veg can\'t burn.'},
+ {at:-195,d:'main',m:'c',x:'Chickens out of the fridge to lose their chill. Main oven to 190°C fan.'},
+ {at:-210,d:'york',x:'Yorkshire batter out of the fridge, whisk. Top oven on to 220°C fan.'},
+ {at:-195,d:'york',x:'Round 1: a 12-hole tin, 1 tsp oil per hole, into the top oven for 10 minutes until smoking hot.'},
+ {at:-185,d:'york',x:'Round 1: half the batter into the hot tin, 20–25 minutes. Don\'t open the top oven door until they\'re risen and golden. (The main oven door is fine to open.)'},
+ {at:-160,d:'york',x:'Round 1 out onto a rack to cool, uncovered (not in the fridge, or they go soft). Wipe the tin, fresh oil in each hole, back in the top oven for 5 minutes.'},
+ {at:-155,d:'york',x:'Round 2: whisk the rest of the batter, into the hot tin, 20–25 minutes, door shut.'},
+ {at:-130,d:'york',x:'Round 2 out onto the rack. Top oven off until later.'},
+ {at:-150,d:'main',m:'t',x:'Peek at the tin: if it\'s nearly dry, add a splash of water so the trivet doesn\'t catch.'},
+ {at:-195,d:'main',m:'t',x:'Crown in, loosely covered with foil. About 1h45–2h for 3.5–4kg; follow the pack.'},
+ {at:-165,d:'main',m:'c',x:'All three chickens in, main oven, about 1h30.'},
+ {at:-120,d:'cauli',x:'Cauliflower cheese into the main oven, lower shelf, straight from the fridge. About 45 minutes.'},
+ {at:-105,d:'main',m:'t',x:'Foil off the crown so it browns. Top up the tin with a splash of water if it\'s dry. Start probing the thickest part every 10 minutes.'},
+ {at:-75,d:'main',m:'t',x:'Crown out at 70–72°C. Rest under foil and tea towels; it stays hot for 45 minutes or more. Squash the trivet veg into the tin juices, then strain it all into the gravy pan.'},
+ {at:-75,d:'main',m:'c',x:'Chickens out when the thigh reads 75°C. Rest under foil and tea towels. Juices into the gravy pan.'},
+ {at:-75,d:'cauli',x:'Cauliflower cheese out, foil on. It goes back in later to re-bubble.'},
+ {at:-150,d:'pot',x:'Helpers: peel the potatoes and cut into even chunks, halves or thirds. Drop them into cold water as you go.'},
+ {at:-110,d:'carr',x:'Helpers: peel the carrots and cut into batons. Into a pan of water, ready for later.'},
+ {at:-110,d:'pars',x:'Helpers: peel the parsnips and cut into even lengths, cutting out any woody core.'},
+ {at:-105,d:'pot',x:'Potatoes into a huge pan of cold salted water on the hob. Bring to the boil, then par-boil 8 minutes.'},
+ {at:-90,d:'spr',x:'Helpers: trim the sprout bases, pull off tatty outer leaves, halve them.'},
+ {at:-85,d:'pot',x:'Drain the potatoes, steam-dry in the colander 5 minutes, then shake in the pan to rough up the edges.'},
+ {at:-75,d:'pot',x:'Main oven up to 220°C fan. Two trays with about 1cm of oil in to heat for 10 minutes.'},
+ {at:-65,d:'pot',x:'Potatoes into the hot oil, roll to coat, one tray on each of two shelves, leaving the third for parsnips. About an hour.'},
+ {at:-55,d:'pigs',x:'Top oven on at 180°C fan, ready to keep things warm.'},
+ {at:-48,d:'pigs',x:'Pigs in blankets, batch 1: air fryer 200°C, 12–14 minutes, shake halfway. Into the top oven.'},
+ {at:-45,d:'stuff',x:'Stuffing balls into the top oven, about 30 minutes.'},
+ {at:-45,d:'nut',x:'Nut roast into the top oven, covered with foil, about 30 minutes until piping hot in the middle.'},
+ {at:-40,d:'pars',x:'Toss parsnips in oil and maple on their own tray, third shelf of the main oven. About 35 minutes.'},
+ {at:-35,d:'cab',x:'Red cabbage into a pan on low with the lid on, or microwave it if the hob is full.'},
+ {at:-35,d:'pot',x:'Turn the potatoes and parsnips, swapping the shelves so they brown evenly.'},
+ {at:-34,d:'pigs',x:'Pigs in blankets, batch 2. Into the top oven.'},
+ {at:-25,d:'carr',x:'Carrots on to boil, 12–15 minutes.'},
+ {at:-25,d:'mgrav',x:'Meat gravy on: base plus the resting juices (skim the fat off first), thicken with a little flour or granules. Keep adding juices from the resting meat.'},
+ {at:-25,d:'vgrav',x:'Vegan gravy on to reheat, low.'},
+ {at:-30,d:'all',x:'Warm the plates and serving dishes: a hot dishwasher rinse, or a sink of hot water, since both ovens are full.'},
+ {at:-20,d:'cran',x:'Cranberry sauce into a bowl with a spoon.'},
+ {at:-18,d:'spr',x:'Sprouts into the air fryer with oil and salt, 200°C for 12–15 minutes, shake twice.'},
+ {at:-15,d:'cauli',x:'Stuffing and nut roast out, foil on. Top oven up to 200°C, cauliflower cheese in to bubble.'},
+ {at:-15,d:'main',x:'Carve. Pile the meat onto a warm platter and cover.'},
+ {at:-6,d:'vyork',x:'Frozen Yorkshires (the vegan pack, plus the other if needed) onto a tray in the main oven with the homemade ones, about 5 minutes. Keep the vegan ones at one end.'},
+ {at:-6,d:'peas',x:'Peas into boiling water for 3 minutes, drain, vegan butter.'},
+ {at:-5,d:'carr',x:'Drain the carrots, vegan butter and pepper.'},
+ {at:-4,d:'spr',x:'Sprouts out, knob of vegan butter.'},
+ {at:-6,d:'pot',x:'Potatoes and parsnips out. Salt the potatoes, into serving dishes. They\'re fine for 5 minutes while the Yorkshires crisp.'},
+ {at:-6,d:'york',x:'Homemade Yorkshires back into the main oven (220°C fan) for 4–5 minutes to crisp up.'},
+ {at:-3,d:'vgrav',x:'Both gravies into their labelled jugs.'},
+ {at:0,d:'all',x:'Serve. Veggie and vegan dishes together at one end, everything labelled.'}
+];
+// Appliance board: lane, row, dish, start, end, label
+const G=[
+ ['Prep',0,'main',-225,-205,'Trivet'],['Prep',0,'pot',-150,-110,'Peel potatoes'],['Prep',0,'spr',-90,-60,'Trim sprouts'],['Prep',1,'pars',-110,-90,'Parsnips'],['Prep',2,'carr',-110,-90,'Carrots'],
+ ['Main oven',0,'main',-195,-75,'Turkey crown','t'],['Main oven',0,'main',-165,-75,'Chickens','c'],['Main oven',0,'pot',-65,-6,'Roast potatoes'],
+ ['Main oven',1,'cauli',-120,-75,'Cauli cheese'],
+ ['Main oven',2,'pars',-40,-6,'Parsnips'],['Main oven',1,'york',-6,0,'Yorks'],
+ ['Turkey',0,'main',-225,-195,'Out of fridge'],['Turkey',0,'main',-75,-15,'Out of oven, resting'],['Turkey',0,'main',-15,-5,'Carve'],
+ ['Top oven',0,'pigs',-35,0,'Pigs kept warm'],['Top oven',1,'york',-195,-160,'Yorkshires 1'],['Top oven',1,'york',-160,-130,'Yorkshires 2'],['Top oven',1,'stuff',-45,-15,'Stuffing'],['Top oven',1,'cauli',-15,-2,'Cauli'],['Top oven',2,'nut',-45,-15,'Nut roast'],
+ ['Air fryer',0,'pigs',-48,-35,'Pigs 1'],['Air fryer',0,'pigs',-34,-21,'Pigs 2'],['Air fryer',0,'spr',-18,-4,'Sprouts'],
+ ['Hob',0,'pot',-105,-85,'Par-boil potatoes'],['Hob',0,'cab',-35,-3,'Red cabbage'],['Hob',1,'mgrav',-25,-3,'Meat gravy'],['Hob',2,'vgrav',-25,-3,'Vegan gravy'],['Hob',3,'carr',-25,-5,'Carrots'],['Hob',3,'peas',-6,-1,'Peas']
+];
+const SHOP=[
+ ['Meat',[['main'],['Pigs in blankets','3 packs of 12'],['Streaky bacon','1 pack, for the crown','t']]],
+ ['Veg',[['Potatoes','4kg Maris Piper or King Edward'],['Carrots','1.5kg, plus 2 for the trivet'],['Celery','2 sticks, for the trivet'],['Parsnips','1.5kg'],['Brussels sprouts','1.5kg'],['Frozen peas','1kg'],['Red cabbage','1 large (~1.2kg), 2 apples, 1 onion'],['Cauliflowers','2 large'],['Onions','6 (2 for the trivet)'],['Mushrooms','250g'],['Garlic, rosemary, thyme, lemons','']]],
+ ['Veggie & vegan',[['Nut roast','1 loaf, or ingredients'],['Stuffing mix','2 boxes, check it\'s vegan'],['Frozen Yorkshires','2 packs, one vegan; backup for the homemade'],['Bisto Vegetable Gravy Granules','190g, labelled vegan'],['Vegan butter','1 tub']]],
+ ['Dairy & baking',[['Eggs','12'],['Whole milk','600ml for Yorkshires + 1L for cauli cheese'],['Plain flour','1kg bag'],['Mature cheddar','350g block'],['Butter','250g'],['Breadcrumbs','30g, optional']]],
+ ['Cupboard',[['Vegetable or rapeseed oil','2L'],['Maple syrup','Not honey, so it stays vegan'],['Chicken and veg stock cubes',''],['Soy sauce or Marmite',''],['Red wine vinegar, brown sugar, cinnamon',''],['English mustard, nutmeg',''],['Cranberry sauce','Jar, or fresh cranberries']]],
+ ['Kit to buy',[['Probe thermometer','About £10'],['Foil and baking paper','Lots'],['Air fryer liners',''],['Disposable foil trays','Backups']]]
+];
+const KIT=[
+ ['Ovens',[['2 large roasting tins','The meat (crown needs one)'],['3 large trays','2 for potatoes, 1 for parsnips'],['2 × 12-hole Yorkshire or muffin tins',''],['1 loaf tin','Nut roast'],['1 dish or tray','Stuffing balls'],['1 dish, about 30×40cm','Cauliflower cheese'],['1 tray','Pigs in blankets, kept warm']]],
+ ['Hob',[['1 huge pan','Par-boiling potatoes'],['4+ peelers, knives and chopping boards','For the prep crew'],['Big bowls of cold water','Peeled potatoes and carrots wait in them'],['Pans for carrots and peas',''],['Pan for red cabbage','Or microwave it'],['2 pans for gravy','Meat and vegan, never mixed']]],
+ ['Table',[['2 gravy jugs, labelled',''],['About 8 serving dishes',''],['Carving board and knife',''],['Plates, cutlery, chairs for 14',''],['V and VG labels','For dishes on the table']]]
+];
+const JOBS=['Red cabbage (VG)','Cauliflower cheese (V)','Nut roast (VG)','Cranberry sauce (VG)','Vegan gravy, 1L+ (VG)','Stuffing balls, rolled (VG)','Pigs in blankets, wrapped raw','Hot dessert + custard','Cold dessert','Vegan dessert','Mince pies + cheeseboard','Drinks and nibbles','Sun: peel and chop potatoes','Sun: carrots, parsnips and sprouts','Sun: carving and gravy','Washing-up captain'];
+
+const $=id=>document.getElementById(id);
+const st={m:'t',serve:'15:00',late:0,sel:null,done:{},shop:{},who:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('xmas14')||'{}'));st.sel=null}catch(e){}
+st.m='t'; // turkey crown decided
+const save=()=>{try{localStorage.setItem('xmas14',JSON.stringify({m:st.m,serve:st.serve,late:st.late,done:st.done,shop:st.shop,who:st.who}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dish=id=>{const b=D[id]||{};if(id==='main')return Object.assign({},b,MAIN[st.m]);if(id==='mgrav')return Object.assign({},b,{n:MAIN[st.m].g});return b};
+const live=id=>id==='all'||!D[id].only||D[id].only===st.m;
+const TAG={meat:'Meat',vg:'Vegan',v:'Veggie',mix:'Mixed'};
+const tag=t=>`<span class="tag ${t}">${TAG[t]}</span>`;
+const clock=off=>{const [h,m]=st.serve.split(':').map(Number);let t=h*60+m+off+(st.late||0);t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const rel=off=>off===0?'serve':'T−'+(off<=-60?Math.floor(-off/60)+'h'+String(-off%60).padStart(2,'0'):(-off)+'m');
+const steps=()=>S.filter(s=>(!s.m||s.m===st.m)&&live(s.d));
+const key=s=>s.d+'|'+s.at+'|'+s.x.slice(0,24);
+// Time scale squashes the long early roast (LO..BRK) into the first F of the width
+const LO=-230,BRK=-75,F=.32;
+const pos=v=>v<=BRK?(v-LO)/(BRK-LO)*F:F+(v-BRK)/(0-BRK)*(1-F);
+const pct=v=>(pos(v)*100).toFixed(2)+'%';
+
+function gantt(){
+ const lanes=[...new Set(G.map(g=>g[0]))];
+ const ticks=[-225,-135,-75,-60,-50,-40,-30,-20,-10,0];
+ const minor=[-195,-165,-105];for(let v=-70;v<0;v+=5)if(!ticks.includes(v))minor.push(v);
+ const grid=`<div class="grid"><b class="sq" style="width:${F*100}%"></b>${minor.map(v=>`<i class="mi" style="left:${pct(v)}"></i>`).join('')}${ticks.map(v=>`<i style="left:${pct(v)}"></i>`).join('')}</div>`;
+ let nowl='';const n=new Date();
+ if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===13){const [h,m]=st.serve.split(':').map(Number);const off=n.getHours()*60+n.getMinutes()-(h*60+m+(st.late||0));if(off>=LO&&off<=0)nowl=`<div class="now" style="left:${pct(off)}" title="Now"></div>`}
+ $('gantt').innerHTML=lanes.map(L=>{
+  const bars=G.filter(g=>g[0]===L&&(!g[6]||g[6]===st.m));
+  const nr=Math.max(...bars.map(b=>b[1]))+1;
+  let rows='';
+  for(let r=0;r<nr;r++)rows+=`<div class="row">${bars.filter(b=>b[1]===r).map(b=>`<button type="button" class="bar ${D[b[2]].t}${st.sel&&st.sel!==b[2]?' dim':''}" data-d="${b[2]}" style="left:${pct(b[3])};width:calc(${((pos(b[4])-pos(b[3]))*100).toFixed(2)}% - 2px)" title="${esc(b[5])}: ${clock(b[3])}–${clock(b[4])}">${esc(b[5])}</button>`).join('')}</div>`;
+  return `<div class="lane"><div class="ln">${L}</div><div class="rows">${grid}${nowl}${rows}</div></div>`}).join('')
+  +`<div class="axis">${ticks.map(v=>`<span style="left:${pct(v)}"${v===0?' class="end"':''}>${v===0?'Serve '+clock(0):clock(v)}</span>`).join('')}</div>`;
+}
+
+function chips(){
+ $('chips').innerHTML=Object.keys(D).filter(live).map(id=>{const d=dish(id);return `<button type="button" class="chip" data-d="${id}" aria-pressed="${st.sel===id}">${tag(d.t)}${esc(d.n)}</button>`}).join('');
+}
+function stepRow(s,showDish){
+ const k=key(s),done=!!st.done[k],d=s.d==='all'?null:dish(s.d);
+ const when=typeof s.at==='number'?`<div class="when">${clock(s.at)}<small>${rel(s.at)}</small></div>`:`<div class="when">${s.p==='fri'?s.at:s.at.split(' ')[0]}<small>${s.p==='fri'?'Sat 12 Dec':(s.at.split(' ')[1]+' Dec'+(s.sub?', '+s.sub:''))}</small></div>`;
+ const meta=showDish&&d?`<div class="meta"><button type="button" class="dl" data-d="${s.d}">${tag(d.t)}</button><span>${esc(d.n)}</span></div>`:'';
+ const dim=st.sel&&s.d!==st.sel&&s.d!=='all'?' dim':'';
+ return `<div class="step${done?' done':''}${dim}">${when}<input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="Done"><div class="tx">${esc(s.x)}${meta}</div></div>`;
+}
+function sheet(){
+ const all=steps();
+ const grp=[['wk','This week'],['day','Sunday 13 December, the cook']];
+ $('steps').innerHTML=grp.map(([p,h])=>{const list=all.filter(s=>p==='day'?typeof s.at==='number':s.p===p);if(p==='day')list.sort((a,b)=>a.at-b.at);return `<div class="ph">${h}</div>`+list.map(s=>stepRow(s,true)).join('')}).join('');
+}
+function panel(){
+ const P=$('panel');
+ if(!st.sel){P.hidden=true;P.innerHTML='';return}
+ const d=dish(st.sel),my=steps().filter(s=>s.d===st.sel);
+ const day=my.filter(s=>typeof s.at==='number').sort((a,b)=>a.at-b.at),pre=my.filter(s=>typeof s.at!=='number');
+ P.hidden=false;
+ P.innerHTML=`<div><button type="button" class="x" id="close">Show all</button><h3>${esc(d.n)}</h3><div style="margin-top:6px">${tag(d.t)}${d.help?' <span class="tag mix">A helper can bring this</span>':''}</div>
+ <dl class="facts"><dt>Buy</dt><dd>${esc(d.q)}</dd><dt>Cooked in</dt><dd>${esc(d.w)}</dd></dl><p style="margin:12px 0 0">${esc(d.note)}</p></div>
+ <div>${pre.length?'<div class="ph" style="margin-top:0">Ahead</div>'+pre.map(s=>stepRow(s,false)).join(''):''}${day.length?`<div class="ph"${pre.length?'':' style="margin-top:0"'}>On the day</div>`+day.map(s=>stepRow(s,false)).join(''):'<p class="lede" style="margin-top:12px">Nothing to do on the day: it arrives ready.</p>'}</div>`;
+}
+function lists(){
+ const item=(grp,it)=>{let n=it[0],q=it[1]||'';if(it.length===1){const d=dish(n);if(!live(n))return '';n=d.n;q=d.q}if(it[2]&&it[2]!==st.m)return '';const k=grp+'|'+n,done=!!st.shop[k];return `<label class="li${done?' done':''}"><input type="checkbox" data-s="${esc(k)}" ${done?'checked':''}><span>${esc(n)}${q?`<small>${esc(q)}</small>`:''}</span></label>`};
+ $('shoplist').innerHTML=SHOP.map(([h,its])=>`<div class="box"><h3>${h}</h3>${its.map(i=>item(h,i)).join('')}</div>`).join('');
+ $('kitlist').innerHTML=KIT.map(([h,its])=>`<div class="box"><h3>${h}</h3>${its.map(i=>item('kit-'+h,i)).join('')}</div>`).join('');
+}
+function jobs(){
+ $('jobs').innerHTML=JOBS.map((j,i)=>`<div class="job"><label for="j${i}">${esc(j)}</label><input id="j${i}" data-j="${esc(j)}" placeholder="Name" value="${esc(st.who[j]||'')}"></div>`).join('');
+}
+function render(){
+ $('latemsg').textContent=st.late?`Running ${st.late} min late: now serving at ${clock(0)}. All times below are shifted.`:'';
+ $('ontime').hidden=!st.late;
+ $('serve').value=st.serve;
+ gantt();chips();panel();sheet();
+}
+function select(id){st.sel=st.sel===id?null:id;render();if(st.sel)$('dishes').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-d]');
+ if(b){select(b.dataset.d);return}
+ if(e.target.id==='close'){st.sel=null;render()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.k){if(t.checked)st.done[t.dataset.k]=1;else delete st.done[t.dataset.k];save();render()}
+ if(t.dataset.s){if(t.checked)st.shop[t.dataset.s]=1;else delete st.shop[t.dataset.s];save();lists()}
+});
+$('serve').addEventListener('input',e=>{if(e.target.value){st.serve=e.target.value;save();render()}});
+$('late').addEventListener('click',()=>{st.late=(st.late||0)+5;save();render()});
+$('early').addEventListener('click',()=>{st.late=Math.max(0,(st.late||0)-5);save();render()});
+$('ontime').addEventListener('click',()=>{st.late=0;save();render()});
+$('jobs').addEventListener('input',e=>{if(e.target.dataset.j){st.who[e.target.dataset.j]=e.target.value;save()}});
+$('copy').addEventListener('click',async()=>{
+ const txt='Christmas roast, Sun 13 Dec, serving at '+clock(0)+'\nWho\'s doing what:\n'+JOBS.map(j=>'• '+j+': '+(st.who[j]||'?')).join('\n')+'\nPlease bring dishes oven-proof, covered and labelled V or VG.';
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied'}catch(err){$('copied').textContent='Copy blocked by the browser'}
+});
+setInterval(gantt,60000);
+render();lists();jobs();
+}
+</script>
+</body>
+</html>

@@ -1,3 +1,18 @@
+const familyDefaults = {
+  Turkey: 'Mummmmmmmm',
+  'Roast potatoes': 'Ozza',
+  'Cauliflower cheese': 'Woz',
+  'Honey parsnips': 'GEORGIO',
+  'Red cabbage': 'GEORGIO',
+  'Turkey gravy': 'Mummmm',
+  Carrots: 'Ozza',
+  Peas: 'Ozza',
+  'Sage & onion stuffing': 'Woz',
+  'Buck’s Fizz': 'Woz',
+  'Brussels sprouts': 'GEORGIO',
+  'Pigs in blankets': 'Mummm'
+}
+
 function showOwners(meal, dishes) {
   const list = document.getElementById('owners')
   const signature = JSON.stringify(dishes)
@@ -19,7 +34,8 @@ function showOwners(meal, dishes) {
     input.maxLength = 80
     input.setAttribute('aria-label', name + ' — person in charge')
     const warning = () => { note.textContent = 'Storage unavailable. Names will be lost on reload.' }
-    try { input.value = localStorage.getItem(key) || '' } catch { warning() }
+    if (meal === 'family26') input.value = familyDefaults[id] || ''
+    try { input.value = localStorage.getItem(key) ?? input.value } catch { warning() }
     input.oninput = () => {
       try { localStorage.setItem(key, input.value) } catch { warning() }
     }

@@ -1,0 +1,6 @@
+.assignments{margin:20px 0;padding:16px;border:1px solid #b7beaa;border-radius:14px;background:#fffaf0;color:#163c30}
+.assignments summary{cursor:pointer;font:bold 22px Georgia;color:#163c30}
+#owner-note{font:14px/1.4 system-ui;margin:8px 0;color:#536158}
+#owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
+#owners label{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8px;font:500 15px/1.25 system-ui;padding:6px 0;color:#163c30;border-bottom:1px solid #e4ddcc}
+#owners input{box-sizing:border-box;width:100%;min-width:0;height:42px;background:white;color:#163c30;border:1px solid #abae9d;border-radius:8px;padding:8px;font:16px system-ui;margin:0}

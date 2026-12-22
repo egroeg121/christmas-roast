@@ -133,7 +133,11 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
      </div></div>
    </div>
   </div>
-  <div class="board scroll" style="overflow-x:auto">
+  <link rel="stylesheet" href="owners.css">
+<details class="assignments" open><summary>Who’s cooking what?</summary>
+<p id="owner-note">Names save in this browser only.</p><div id="owners"></div></details>
+<script src="owners.js"></script>
+<div class="board scroll" style="overflow-x:auto">
    <div class="gw" id="gantt"></div>
   </div>
   <div class="key"><span><b style="background:#ff9aa8"></b>Meat</span><span><b style="background:#f3d27c"></b>Vegetarian</span><span><b style="background:#b7ecc8"></b>Vegan</span><span>Hatched area: the long early roast, squashed so the busy last hour is easier to read</span><span>Tap any bar for that dish's timings</span></div>
@@ -343,6 +347,7 @@ function gantt(){
 }
 
 function chips(){
+ showOwners('newey26',Object.keys(D).filter(live).map(id=>[id,dish(id).n]));
  $('chips').innerHTML=Object.keys(D).filter(live).map(id=>{const d=dish(id);return `<button type="button" class="chip" data-d="${id}" aria-pressed="${st.sel===id}">${tag(d.t)}${esc(d.n)}</button>`}).join('');
 }
 function stepRow(s,showDish){

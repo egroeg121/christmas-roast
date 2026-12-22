@@ -11,7 +11,7 @@
 <p id="owner-note">Everyone starts with the same assignments. Edits save in this browser only.</p><div id="owners"></div></details>
 <script src="owners.js?v=family5"></script>
 <aside><strong id="turkeyPlan"></strong> Use the oven temperature on the turkey pack. Adjust the schedule only for tasks you haven’t started. Keep separate timers for food already cooking.</aside>
-<p>Turkey roasting minutes <input style="width:78px;height:40px;font:inherit" id="minutes" type="number" min="1" max="600" value="170" aria-label="Turkey roasting minutes"></p>
+<p>4 kg turkey · roasting minutes <input style="width:78px;height:40px;font:inherit" id="minutes" type="number" min="1" max="600" value="170" aria-label="Turkey roasting minutes"></p>
 <div id="chart"></div>
 <h2>Christmas Eve</h2>
 <p>Blanch 1 cauliflower in florets for 4 minutes and drain. Melt 35 g butter, stir in 35 g flour for 2 minutes, gradually whisk in 450 ml milk and simmer for 5 minutes. Stir in 120 g cheddar, pour over the florets and top with extra cheese. Cool and refrigerate within 2 hours. Use a dish suitable for fridge-to-oven cooking.</p>
@@ -30,15 +30,15 @@ const end=870+delay, start=55+roast, span=Math.max(165,start+15)
 const clock=m=>new Date((end-m)*60000).toISOString().slice(11,16)
 el('target').textContent='Serve at '+clock(0)
 el('minutes').value=roast
-el('turkeyPlan').textContent='Turkey · '+clock(start)+'–'+clock(55)+' roast ('+Math.floor(roast/60)+' hr '+roast%60+' min), rest for 45 minutes, then carve at '+clock(10)+' for 10 minutes.'
+el('turkeyPlan').textContent='4 kg turkey · '+clock(start)+'–'+clock(55)+' roast ('+Math.floor(roast/60)+' hr '+roast%60+' min), rest for 45 minutes, then carve at '+clock(10)+' for 10 minutes.'
 el('chart').innerHTML=[
-['Bottom oven · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,55],['Cauliflower cheese',35,5],['Sage & onion stuffing',40,5]]],
+['Bottom oven · 4 kg turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,55],['Cauliflower cheese',35,5],['Sage & onion stuffing',40,5]]],
 ['Top oven · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5],['Pigs in blankets',30,5]]],
 ['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',55,10],['Turkey gravy',28,10],['Carrots',20,5],['Brussels sprouts',12,5],['Peas',10,5],['Carve & plate',10,0]]]
 ].map(([title,color,rows])=>'<h2>'+title+'</h2><div class="row"><b>Duration</b><div class="axis">'+[span,Math.round(span/2),0].map(t=>'<span>'+clock(t)+'</span>').join('')+'</div></div>'+rows.map(([name,a,b])=>'<div class="row"><div>'+name+' · '+(a-b)+'m<time>'+clock(a)+' – '+clock(b)+'</time></div><div class="track"><div style="background:'+color+';margin-left:'+100*(span-a)/span+'%;width:'+100*(a-b)/span+'%"></div></div></div>').join('')).join('')
 const tasks=[
 [start+15,'Preheat the bottom oven as directed on the turkey pack. Prepare the turkey, then wash hands and clean surfaces.','Turkey'],
-[start,'Roast the turkey in the bottom oven for '+roast+' minutes, following the pack instructions.','Turkey'],
+[start,'Roast the 4 kg turkey in the bottom oven for '+roast+' minutes, following the pack instructions.','Turkey'],
 [165,'Thinly slice a small red cabbage, an onion and an apple.','Red cabbage'],
 [145,'Cover and gently braise cabbage, onion and apple with 2 tbsp cider vinegar, 1 tbsp brown sugar and 150 ml water for 135 minutes. Stir every 30 minutes and top up water if needed.','Red cabbage'],
 [125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly. Trim 400 g Brussels sprouts and halve large ones.','Roast potatoes|Honey parsnips|Carrots|Brussels sprouts'],

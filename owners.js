@@ -15,6 +15,7 @@ function showOwners(meal, dishes) {
     input.type = 'text'
     input.placeholder = 'Name'
     input.autocomplete = 'off'
+    input.setAttribute("list", "cook-names")
     input.maxLength = 80
     input.setAttribute('aria-label', name + ' — person in charge')
     const warning = () => { note.textContent = 'Storage unavailable. Names will be lost on reload.' }
@@ -43,7 +44,7 @@ function applyChristmasColours() {
   }
 }
 const ownerList = document.getElementById('owners')
-ownerList.insertAdjacentHTML('beforebegin', '<div class="cook-key"><span data-cook="wooz">Wooz</span><span data-cook="mum">Mum</span><span data-cook="ollie">Ollie the Grinch</span><span data-cook="georgio">GEORGIO · Santa</span></div>')
+ownerList.insertAdjacentHTML('beforebegin', '<datalist id="cook-names"><option value="GEORGIO"><option value="Wooz"><option value="Mum"><option value="Ollie"></datalist><div class="cook-key"><span data-cook="wooz">Wooz</span><span data-cook="mum">Mum</span><span data-cook="ollie">Ollie the Grinch</span><span data-cook="georgio">GEORGIO · Santa</span></div>')
 ownerList.addEventListener('input', applyChristmasColours)
 const observer = new MutationObserver(applyChristmasColours)
 observer.observe(ownerList, {childList:true})

@@ -57,7 +57,7 @@ el('minutes').onchange=e=>{
 }
 const form=document.createElement('form')
 form.hidden=true
-form.innerHTML='<p>Guest sign-in · Hint <b>who_is_best_son</b></p><input type="text" aria-label="Family password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width: min(65%,240px);height:44px;font:inherit;padding:6px"> <button type="button" id="visibility" aria-label="Hide password">Hide</button><br><button type="submit">Join as guest</button><p role="status"></p>'
+form.innerHTML='<p>Guest sign-in · Hint <b>First name of the best son, capital first letter</b></p><input type="text" aria-label="Family password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width: min(65%,240px);height:44px;font:inherit;padding:6px"> <button type="button" id="visibility" aria-label="Hide password">Hide</button><br><button type="submit">Join as guest</button><p role="status"></p>'
 status.before(form)
 const visibility=form.querySelector('#visibility')
 visibility.onclick=()=>{

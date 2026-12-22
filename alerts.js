@@ -1,6 +1,6 @@
 (()=>{
 const host=document.querySelector('#alerts'), family=!!document.querySelector('#minutes')
-host.innerHTML='<strong>✦ Kitchen reminders</strong><br><button id="arm" aria-pressed="false">Popups off</button><button id="voice" aria-pressed="false">Voice off</button><div>Keep this tab open and awake on '+(family?25:13)+' December 2026 · UK time</div><select aria-label="Choose a step"></select><button id="preview">Preview step</button>'
+host.innerHTML='<strong>✦ Kitchen reminders</strong><br><button id="arm" aria-pressed="false">Popups off</button><button id="voice" aria-pressed="false">Voice off</button><div>Keep this tab open and awake on '+(family?25:13)+' December 2026 · UK time</div><select aria-label="Choose a step"></select><button id="preview">Preview aloud</button>'
 const box=document.createElement('dialog')
 box.id='cue'
 box.setAttribute('aria-labelledby','cue-title')
@@ -54,7 +54,7 @@ function art(text){
 }
 function refresh(){
  const old=menu.value
- items=[...document.querySelectorAll(family?'#steps label':'#steps [data-timed="true"]')].map(row=>({
+ items=[...document.querySelectorAll(family?'#steps label':'#steps [data-timed="true"]')].filter(row=>!row.hidden).map(row=>({
  time:row.querySelector(family?'b':'.when').firstChild.textContent.trim(),
  text:row.querySelector(family?'span':'.tx').firstChild.textContent.trim(),
  dishes:family ? row.dataset.dishes.split('|') : [row.querySelector('.meta > span')?.textContent],
@@ -87,6 +87,14 @@ function show(group,preview){
  }))
  const spoken=[]
  for(const s of group){
+  const card=document.createElement('article')
+  const dish=s.dishes.filter(Boolean).join(' & ')
+  if(dish){
+   const label=document.createElement('h3')
+   label.textContent=dish
+   label.style.cssText='font: bold 21px Georgia;margin:12px 0'
+   card.append(label)
+  }
   const names=[...new Set(s.dishes.map(d=>cooks.get(d)).filter(Boolean))]
   const who=new Intl.ListFormat('en-GB').format(names.map(describe))
   const p=document.createElement('p')
@@ -96,7 +104,7 @@ function show(group,preview){
    p.append(heading,document.createElement('br'))
   }
   p.append(s.text)
-  body.append(art(s.text),p)
+  card.append(art(s.text),p)
   const late=document.createElement('button')
   late.textContent='Late +5 min'
   late.onclick=()=>{
@@ -109,15 +117,17 @@ function show(group,preview){
    synth?.cancel()
    if(!body.querySelector('button:enabled'))box.close()
   }
-  body.append(late)
-  spoken.push(who ? who+', '+s.text : s.text)
+  card.append(late)
+  if(body.childElementCount)card.style.borderTop='1px solid #cfac6a'
+  body.append(card)
+  spoken.push([who,dish,s.text].filter(Boolean).join('. '))
  }
  message=title+'. '+spoken.join(' ')
  if(!box.open)box.showModal()
  box.scrollTop=0
- if(voice)speak(message)
+ if(preview||voice)speak(message)
 }
-get('preview').onclick=()=>{if(items[menu.value])show([items[menu.value]],true)}
+get('preview').onclick=()=>{const step=items[menu.value];if(step)show(items.filter(s=>s.time===step.time),true)}
 function check(){
  const now=new Date().toISOString().slice(0,16)
  const today=now.startsWith(family?'2026-12-25':'2026-12-13')
@@ -138,6 +148,7 @@ function check(){
  }
 }
 refresh()
+document.addEventListener('taskview',refresh)
 new MutationObserver(refresh).observe(get('steps'),{childList:true})
 setInterval(check,3000)
 document.addEventListener('visibilitychange',check)

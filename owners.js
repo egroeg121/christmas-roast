@@ -35,9 +35,11 @@ function showOwners(meal, dishes) {
     input.setAttribute('aria-label', name + ' — person in charge')
     const warning = () => { note.textContent = 'Storage unavailable. Names will be lost on reload.' }
     if (meal === 'family26') input.value = familyDefaults[id] || ''
+    else {
     try { input.value = localStorage.getItem(key) ?? input.value } catch { warning() }
     input.oninput = () => {
       try { localStorage.setItem(key, input.value) } catch { warning() }
+    }
     }
     label.append(input)
     list.append(label)
@@ -62,6 +64,7 @@ function applyChristmasColours() {
     row.dataset.cook = colours.get(main) || ''
   }
   colourChecklist()
+  document.dispatchEvent(new Event("cookchange"))
 }
 const ownerList = document.getElementById('owners')
 ownerList.insertAdjacentHTML('beforebegin', '<datalist id="cook-names"><option value="GEORGIO"><option value="Woz"><option value="Mummmmmmmm"><option value="Ozza"></datalist><div class="cook-key"><span data-cook="wooz">Woz</span><span data-cook="mum">Mummmmmmmm</span><span data-cook="ollie">Ozza the Grinch</span><span data-cook="georgio">GEORGIO · Santa</span></div>')

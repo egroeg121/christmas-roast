@@ -3,30 +3,36 @@
 <header><div class="wrap"><a href="charts.html">← All Christmas charts</a>
 <h1>Family Xmas 2026</h1><small>✦ FRIDAY 25 DECEMBER ✦</small>
 <p>5 people · 2 ovens · 4 hob rings</p>
-<h2 id="target" aria-live="polite"></h2>
-<button id="later">+5 min</button> <button id="reset">Reset to 2:30 pm</button>
-<p id="sharing"><a id="join" href="?shared=1">Open shared family plan</a></p>
+<h2 hidden id="target" aria-live="polite"></h2>
+<button hidden id="later">+5 min</button> <button hidden id="reset">Reset to 2:30 pm</button>
+<p id="cloud-status" role="status">Loading family sign-in…</p>
 </div></header>
-<main><link rel="stylesheet" href="owners.css?v=washes2">
+<main hidden><link rel="stylesheet" href="owners.css?v=washes2">
+<div id="personal">
+<select id="cook" aria-label="Which cook are you?"></select>
+<button id="mine" aria-pressed="false">My tasks</button>
+<a href="#checklist" id="count"></a>
+</div>
+<style>
+#personal{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cook{font:inherit;max-width:100%;min-height:48px;border-radius:10px;background:#fffdf7;color:#163c30;padding:8px;border:1px solid #b7beaa}
+#mine[aria-pressed=true]{background:#154837;color:#fff}
+#steps label[hidden]{display:none}
+</style>
 <div id="alerts"></div><details class="assignments" open><summary>Who’s cooking what?</summary>
-<p id="owner-note">Everyone starts with the same assignments. Edits save in this browser only.</p><div id="owners"></div></details>
-<script src="owners.js?v=family5"></script>
+<p id="owner-note">Shared family plan · Names save when you leave the field.</p><div id="owners"></div></details>
+<script src="owners.js?v=family7"></script>
 <aside><strong id="turkeyPlan"></strong> Use the oven temperature on the turkey pack. Adjust the schedule only for tasks you haven’t started. Keep separate timers for food already cooking.</aside>
 <p>4 kg turkey · roasting minutes <input style="width:78px;height:40px;font:inherit" id="minutes" type="number" min="1" max="600" value="170" aria-label="Turkey roasting minutes"></p>
 <div id="chart"></div>
 <h2>Christmas Eve</h2>
 <p>Blanch 1 cauliflower in florets for 4 minutes and drain. Melt 35 g butter, stir in 35 g flour for 2 minutes, gradually whisk in 450 ml milk and simmer for 5 minutes. Stir in 120 g cheddar, pour over the florets and top with extra cheese. Cool and refrigerate within 2 hours. Use a dish suitable for fridge-to-oven cooking.</p>
-<h2>Christmas Day ✦ Cooking checklist</h2>
+<h2 id="checklist">Christmas Day ✦ Cooking checklist</h2>
 <div id="steps"></div>
 <p><a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene">UK Christmas food safety guidance</a></p></main>
 <script>
 const el=id=>document.getElementById(id)
 let delay=0, roast=170, done={}
-const params=new URLSearchParams(location.search)
-const shared=params.get('shared')==='1'||(location.protocol==='https:'&&params.get('shared')!=='0')
-const liveMode=shared||location.search.includes("live=1")&&location.protocol==="http:"&&location.port==="8425"
-if(!liveMode)try{const s=JSON.parse(localStorage.family26);delay=s.delay;if(s.turkeyPlan===2)roast=s.roast;done=s.done}catch{}
-function save(){if(liveMode)return;try{localStorage.family26=JSON.stringify({delay,roast,done,turkeyPlan:2})}catch{}}
 showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz','Brussels sprouts','Pigs in blankets'].map(name=>[name,name]))
 function draw(){
 const end=870+delay, start=55+roast, span=Math.max(165,start+15)
@@ -44,7 +50,7 @@ const tasks=[
 [start,'Roast the 4 kg turkey in the bottom oven for '+roast+' minutes, following the pack instructions.','Turkey'],
 [165,'Thinly slice a small red cabbage, an onion and an apple.','Red cabbage'],
 [145,'Cover and gently braise cabbage, onion and apple with 2 tbsp cider vinegar, 1 tbsp brown sugar and 150 ml water for 135 minutes. Stir every 30 minutes and top up water if needed.','Red cabbage'],
-[125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly. Trim 400 g Brussels sprouts and halve large ones.','Roast potatoes|Honey parsnips|Carrots|Brussels sprouts'],
+[125,'Peel and chop 1.5 kg potatoes.','Roast potatoes'],
 [100,'Boil salted water for the potatoes.','Roast potatoes'],
 [95,'Parboil potatoes for 10 minutes.','Roast potatoes'],
 [90,'Heat the top oven to 200°C fan or 220°C conventional with 4 tbsp roasting oil in a large tray.','Roast potatoes'],
@@ -59,41 +65,40 @@ const tasks=[
 [28,'Stir 2 tbsp flour into 2 tbsp turkey fat over medium heat for 2 minutes.','Turkey gravy'],
 [26,'Whisk in 500 ml hot turkey stock and skimmed juices. Bring to a boil, then simmer and stir until thickened.','Turkey gravy'],
 [23,'Bring water to the boil for carrots.','Carrots'],
-[20,'Boil carrots in a large pan for 15 minutes, leaving room for the sprouts. Turn parsnips and drizzle with 1 tbsp honey for their last 15 minutes.','Carrots|Honey parsnips'],
+[20,'Boil carrots in a large pan for 15 minutes, leaving room for the sprouts.','Carrots'],
 [13,'Boil water for peas. Warm serving dishes.','Peas'],
-[10,'Check cabbage and gravy, keep both hot. Cook 350 g frozen peas for 5 minutes or as directed. Start carving the turkey.','Red cabbage|Turkey gravy|Peas|Turkey'],
-[5,'Drain the carrots and Brussels sprouts, toss with butter and season. Drain peas. Check stuffing and cauliflower cheese are steaming hot throughout. Plate the potatoes, parsnips, stuffing and cauliflower cheese and pour gravy into a jug.','Carrots|Brussels sprouts|Peas|Roast potatoes|Honey parsnips|Sage & onion stuffing|Cauliflower cheese'],
+[10,'Check the red cabbage is tender and keep it hot.','Red cabbage'],
+[5,'Drain the shared pan of carrots and sprouts. Butter and season the carrots.','Carrots'],
 [0,'Serve Christmas dinner.',''],
-[12,'Add the Brussels sprouts to the carrots. Boil together for 7 minutes, until just tender.','Brussels sprouts|Carrots'],
+[12,'Add the Brussels sprouts to the carrots. Boil together for 7 minutes, until just tender.','Brussels sprouts'],
 [45,'Check that the pack of 10 pigs in blankets allows 25 minutes at 200°C fan or 220°C conventional. If different, count back from the planned oven finish.','Pigs in blankets'],
 [30,'Put 10 pigs in blankets on their own rimmed tray beside the parsnips in the top oven. Roast for 25 minutes according to the pack. Wash hands after handling raw meat.','Pigs in blankets'],
 [18,'Turn the pigs in blankets using tongs. Keep the tongs separate from cooked food.','Pigs in blankets'],
 [5,'Check the centre of the thickest sausage reaches 75°C for 30 seconds. Continue cooking if needed. Use clean tongs to serve.','Pigs in blankets'],
 [35,'Bake the cauliflower cheese in the bottom oven for 30 minutes.','Cauliflower cheese']]
 const rows=tasks.map(([m,t,dishes],i)=>({m,t,i,dishes}))
+// The deployed database accepts 0–29 and fizzNNN. Drinks use multiples
+// of 30 only. Reserve 901–914 for split tasks to preserve existing ticks.
+const separate=[
+ [901,125,'Honey parsnips','Peel 600 g parsnips and cut into even wedges.'],
+ [902,125,'Carrots','Peel and thickly slice 500 g carrots.'],
+ [903,125,'Brussels sprouts','Trim 400 g Brussels sprouts and halve the large ones.'],
+ [904,20,'Honey parsnips','Turn the parsnips and drizzle with 1 tbsp honey for the last 15 minutes.'],
+ [905,10,'Turkey gravy','Check the seasoning and keep the gravy hot.'],
+ [906,10,'Peas','Cook 350 g frozen peas for 5 minutes or as directed.'],
+ [907,10,'Turkey','Carve the rested turkey and arrange on a warm platter.'],
+ [908,5,'Brussels sprouts','Once the shared pan is drained, butter and season the sprouts.'],
+ [909,5,'Peas','Drain the peas and transfer to a serving bowl.'],
+ [910,5,'Roast potatoes','Put the crisp roast potatoes in a serving dish.'],
+ [911,5,'Honey parsnips','Transfer the honey parsnips to a serving dish.'],
+ [912,5,'Sage & onion stuffing','Check the stuffing is steaming hot throughout and plate it.'],
+ [913,5,'Cauliflower cheese','Check the cauliflower cheese is steaming hot throughout and bring it to the table.'],
+ [914,5,'Turkey gravy','Pour the hot turkey gravy into a jug.']
+]
+for(const [id,m,dishes,t] of separate)rows.push({m,dishes,t,i:'fizz'+id})
 for(let m=span;m>=0;m-=30)rows.push({m,dishes:'Buck’s Fizz',t:'Offer Buck’s Fizz or sparkling orange juice.',i:'fizz'+(span-m)})
 el('steps').innerHTML=rows.sort((a,b)=>b.m-a.m).map(({m,t,i,dishes})=>'<label data-dishes="'+dishes+'"><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')
 }
-el('steps').onchange=e=>{done[e.target.dataset.id]=e.target.checked;save()}
-el('later').onclick=()=>{delay=Math.min(720,delay+5);save();draw()}
-el('reset').onclick=()=>{delay=0;save();draw()}
-el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
 draw()
-if(shared){
- el('join').href='?shared=0'
- el('join').textContent='Use local plan instead'
- el('owner-note').textContent='Shared plan · Names save when you leave the field.'
- document.querySelectorAll('#owners input').forEach(input=>{
-  input.oninput=null
-  input.value=familyDefaults[input.parentNode.firstChild.textContent]||''
- })
- document.querySelector('main').hidden=true
- el('later').hidden=el('reset').hidden=el('target').hidden=true
- const status=document.createElement('p')
- status.id='cloud-status'
- status.setAttribute('role','status')
- status.textContent='Loading Google sign-in…'
- el('sharing').after(status)
- import('./cloud.js?v=activity3').catch(()=>status.textContent='Could not load Firebase. Check your connection or use the local plan.')
-}
-</script><script src="family-key.js"></script><script src="sync.js?v=cloud1"></script><script src="alerts.js?v=late2"></script></html>
+import('./cloud.js?v=family6').catch(()=>el('cloud-status').textContent='Could not load Firebase. Check your connection and reload.')
+</script><script src="family-key.js"></script><script src="personal.js"></script><script src="alerts.js?v=dishes2"></script></html>

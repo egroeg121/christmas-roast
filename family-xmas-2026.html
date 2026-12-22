@@ -32,8 +32,8 @@ el('target').textContent='Serve at '+clock(0)
 el('minutes').value=roast
 el('turkeyPlan').textContent='Turkey · '+clock(start)+'–'+clock(55)+' roast ('+Math.floor(roast/60)+' hr '+roast%60+' min), rest for 45 minutes, then carve at '+clock(10)+' for 10 minutes.'
 el('chart').innerHTML=[
-['Bottom oven · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,55],['Cauliflower cheese',35,5],['Sage & onion stuffing',30,5]]],
-['Top oven · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5],['Pigs in blankets',35,5]]],
+['Bottom oven · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,55],['Cauliflower cheese',35,5],['Sage & onion stuffing',40,5]]],
+['Top oven · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5],['Pigs in blankets',30,5]]],
 ['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',55,10],['Turkey gravy',28,10],['Carrots',20,5],['Brussels sprouts',12,5],['Peas',10,5],['Carve & plate',10,0]]]
 ].map(([title,color,rows])=>'<h2>'+title+'</h2><div class="row"><b>Duration</b><div class="axis">'+[span,Math.round(span/2),0].map(t=>'<span>'+clock(t)+'</span>').join('')+'</div></div>'+rows.map(([name,a,b])=>'<div class="row"><div>'+name+' · '+(a-b)+'m<time>'+clock(a)+' – '+clock(b)+'</time></div><div class="track"><div style="background:'+color+';margin-left:'+100*(span-a)/span+'%;width:'+100*(a-b)/span+'%"></div></div></div>').join('')).join('')
 const tasks=[
@@ -49,10 +49,10 @@ const tasks=[
 [75,'Carefully coat potatoes in hot oil. Roast in the top oven for 70 minutes.','Roast potatoes'],
 [55,'Toss parsnips with oil, salt and pepper on a separate tray.','Honey parsnips'],
 [50,'Roast parsnips in the top oven for 45 minutes. Leave space beside them for a separate rimmed tray of pigs in blankets on the lower shelf.','Honey parsnips'],
-[47,'Prepare one 170 g pack of sage and onion stuffing mix as directed. Shape into small balls on a greased tray. Check the pack allows 25 minutes at 180°C fan.','Sage & onion stuffing'],
+[57,'Prepare one 170 g pack of sage and onion stuffing mix as directed. Shape into small balls on a greased tray. Check the pack allows 35 minutes at 180°C fan.','Sage & onion stuffing'],
 [40,'Turn potatoes.','Roast potatoes'],
 [55,'Check the thickest parts of the turkey away from bone for 75°C for 30 seconds. If underdone, keep cooking and delay serving. Once cooked, save the juices and rest the turkey loosely covered for 45 minutes. Set the bottom oven to 180°C fan or 200°C conventional.','Turkey'],
-[30,'Bake stuffing on the other shelf of the bottom oven for 25 minutes, following pack directions.','Sage & onion stuffing'],
+[40,'Bake stuffing in the bottom oven for 35 minutes, following pack directions.','Sage & onion stuffing'],
 [28,'Stir 2 tbsp flour into 2 tbsp turkey fat over medium heat for 2 minutes.','Turkey gravy'],
 [26,'Whisk in 500 ml hot turkey stock and skimmed juices. Bring to a boil, then simmer and stir until thickened.','Turkey gravy'],
 [23,'Bring water to the boil for carrots.','Carrots'],
@@ -62,9 +62,9 @@ const tasks=[
 [5,'Drain the carrots and Brussels sprouts, toss with butter and season. Drain peas. Check stuffing and cauliflower cheese are steaming hot throughout. Plate the potatoes, parsnips, stuffing and cauliflower cheese and pour gravy into a jug.','Carrots|Brussels sprouts|Peas|Roast potatoes|Honey parsnips|Sage & onion stuffing|Cauliflower cheese'],
 [0,'Serve Christmas dinner.',''],
 [12,'Add the Brussels sprouts to the carrots. Boil together for 7 minutes, until just tender.','Brussels sprouts|Carrots'],
-[45,'Check that the pack of 10 pigs in blankets allows 30 minutes at 200°C fan or 220°C conventional. If different, count back from the planned oven finish.','Pigs in blankets'],
-[35,'Put 10 pigs in blankets on their own rimmed tray beside the parsnips in the top oven. Roast for 30 minutes according to the pack. Wash hands after handling raw meat.','Pigs in blankets'],
-[20,'Turn the pigs in blankets using tongs. Keep the tongs separate from cooked food.','Pigs in blankets'],
+[45,'Check that the pack of 10 pigs in blankets allows 25 minutes at 200°C fan or 220°C conventional. If different, count back from the planned oven finish.','Pigs in blankets'],
+[30,'Put 10 pigs in blankets on their own rimmed tray beside the parsnips in the top oven. Roast for 25 minutes according to the pack. Wash hands after handling raw meat.','Pigs in blankets'],
+[18,'Turn the pigs in blankets using tongs. Keep the tongs separate from cooked food.','Pigs in blankets'],
 [5,'Check the centre of the thickest sausage reaches 75°C for 30 seconds. Continue cooking if needed. Use clean tongs to serve.','Pigs in blankets'],
 [35,'Bake the cauliflower cheese in the bottom oven for 30 minutes.','Cauliflower cheese']]
 const rows=tasks.map(([m,t,dishes],i)=>({m,t,i,dishes}))

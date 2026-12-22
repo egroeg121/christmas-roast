@@ -28,8 +28,23 @@
 .cook-tags{grid-column:3;display:flex;flex-wrap:wrap;gap:5px}
 .cook-tags:empty{display:none}
 .cook-tags strong{font:600 13px system-ui;padding:3px 8px;border:1px solid #183e3526;border-radius:18px}
-[data-cook="wooz"]{background-image:url(reindeer.svg);background-repeat:repeat;background-position:center}
-[data-cook="mum"]{background-image:url(tree.svg);background-repeat:repeat;background-position:center}
-[data-cook="ollie"]{background-image:url(grinch.svg);background-repeat:repeat;background-position:center}
-[data-cook="georgio"]{background-image:url(santa.svg);background-repeat:repeat;background-position:center}
-[data-cook="team"]{background-image:url(star.svg);background-repeat:repeat;background-position:center}
+[data-cook="wooz"]{--wash:rgb(112 15 40 / 16%);--ink:#69162d;--print:url(reindeer.svg)}
+[data-cook="mum"]{--wash:rgb(0 65 43 / 18%);--ink:#064535;--print:url(tree.svg)}
+[data-cook="ollie"]{--wash:rgb(140 191 29 / 25%);--ink:#39540d;--print:url(grinch.svg)}
+[data-cook="georgio"]{--wash:rgb(211 30 44 / 18%);--ink:#92202c;--print:url(santa.svg)}
+[data-cook="team"]{--wash:rgb(178 137 58 / 12%);--ink:#674915;--print:url(star.svg)}
+[data-cook]:not([data-cook=""]){background-color:var(--wash)}
+#owners label[data-cook]:not([data-cook=""]),#steps label[data-cook]:not([data-cook=""]){border-bottom:0;margin-block:2px}
+#chart .row[data-cook]:not([data-cook=""]){padding-block:5px}
+#chart .row[data-cook]>div:first-child{padding-left:6px}
+#chart .row[data-cook] time,#steps label[data-cook] b,.cook-key span[data-cook],.cook-tags strong[data-cook]{color:var(--ink)}
+#chart .row[data-cook=""] time{color:#53635a}
+#steps label[data-cook="georgio"],#owners label[data-cook="georgio"]{box-shadow:inset -4px 0 #fffdf5}
+@media(min-width:660px){
+ #steps label[data-cook]:not([data-cook=""]){position:relative;padding-right:115px}
+ #steps label[data-cook]:not([data-cook=""])::after{content:"";position:absolute;inset:0 0 0 auto;width:110px;background:var(--print) right center/92px auto repeat;mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none;opacity:.85}
+}
+@media(max-width:659px){
+ #steps label[data-cook]:not([data-cook=""]) .cook-tags:not(:empty)::after{content:"";margin-left:auto;flex:0 0 64px;height:23px;background:var(--print) right center/60px auto repeat-x;mask-image:linear-gradient(90deg,transparent,#000 80%)}
+ #steps label[data-cook="team"] .cook-tags::after{display:none}
+}

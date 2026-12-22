@@ -1,13 +1,13 @@
 <!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Xmas 2026</title><link rel="stylesheet" href="christmas.css">
-<header><div class="wrap"><a href="./">← All Christmas charts</a>
+<title>Family Xmas 2026</title><style>header form{margin:20px 0;padding:16px;background:#fff8eb;color:#163c30;border-radius:14px;max-width:480px}header form p{margin:0 0 10px}header form p:last-child:empty{display:none}header form p:last-child{margin:10px 0 0}header form input{padding:8px;border:1px solid #94a598;border-radius:8px}header form button{background:#97223a;color:white;margin:6px 0}body:has(main[hidden]) header{min-height:100vh}</style><link rel="stylesheet" href="christmas.css">
+<header><div class="wrap"><a href="charts.html">← All Christmas charts</a>
 <h1>Family Xmas 2026</h1><small>✦ FRIDAY 25 DECEMBER ✦</small>
 <p>5 people · 2 ovens · 4 hob rings</p>
 <h2 id="target" aria-live="polite"></h2>
 <button id="later">+5 min</button> <button id="reset">Reset to 2:30 pm</button>
 <p id="sharing"><a id="join" href="?shared=1">Open shared family plan</a></p>
 </div></header>
-<main><link rel="stylesheet" href="owners.css?v=pattern1">
+<main><link rel="stylesheet" href="owners.css?v=washes2">
 <div id="alerts"></div><details class="assignments" open><summary>Who’s cooking what?</summary>
 <p id="owner-note">Everyone starts with the same assignments. Edits save in this browser only.</p><div id="owners"></div></details>
 <script src="owners.js?v=family5"></script>
@@ -22,7 +22,8 @@
 <script>
 const el=id=>document.getElementById(id)
 let delay=0, roast=170, done={}
-const shared=new URLSearchParams(location.search).get('shared')==='1'
+const params=new URLSearchParams(location.search)
+const shared=params.get('shared')==='1'||(location.protocol==='https:'&&params.get('shared')!=='0')
 const liveMode=shared||location.search.includes("live=1")&&location.protocol==="http:"&&location.port==="8425"
 if(!liveMode)try{const s=JSON.parse(localStorage.family26);delay=s.delay;if(s.turkeyPlan===2)roast=s.roast;done=s.done}catch{}
 function save(){if(liveMode)return;try{localStorage.family26=JSON.stringify({delay,roast,done,turkeyPlan:2})}catch{}}
@@ -79,8 +80,8 @@ el('reset').onclick=()=>{delay=0;save();draw()}
 el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
 draw()
 if(shared){
- el('join').href=location.pathname
- el('join').textContent='Return to local plan'
+ el('join').href='?shared=0'
+ el('join').textContent='Use local plan instead'
  el('owner-note').textContent='Shared plan · Names save when you leave the field.'
  document.querySelectorAll('#owners input').forEach(input=>{
   input.oninput=null

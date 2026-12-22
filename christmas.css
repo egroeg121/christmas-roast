@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf6eb;color:#153a30;font:16px/1.5 system-ui}
+header{background:radial-gradient(circle at 5px 5px,#ffffff22 1px,transparent 2px) 0 0/32px 32px,#103e32;color:#fff8e7;border-bottom:5px solid #c69743}
+main,.wrap{max-width:900px;margin:auto;padding:28px 5%}
+h1,h2{font: bold clamp(30px,5vw,52px)/1.15 Georgia;margin:16px 0}
+h2{font-size:26px}header a,small{color:#ffda92}small{letter-spacing:2px;font-weight:bold}
+a{color:inherit}button,.tile{background:#fffdf7;color:#153a30;border:1px solid #dbcfae;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+button:first-child{background:#ad233c;color:white;border-color:#ad233c}
+button:hover,.tile:hover{box-shadow:0 0 0 3px #deb968}
+.tile{display:block;margin:18px 0;padding:24px;text-decoration:none;border-left:6px solid #a72338}
+.tile b{display:block;font: bold 26px Georgia;margin:6px 0}.tile span{float:right;color:#a72338}
+#chart{font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns: min(42%,175px) 1fr;align-items:center;margin:9px 0;font-size:14px}
+.row time{display:block;font-size:12px;color:#50645c}
+.track{background:#e7e5d9;border-radius:4px}.track div{height:16px;border-radius:4px}
+.axis{display:flex;justify-content:space-between;font-size:12px}
+label{display:grid;grid-template-columns:22px 54px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid #ddd4be;align-items:start}
+input{width:18px;height:18px;margin:3px 0;accent-color:#14563b}
+label:has(:checked) span{text-decoration:line-through;opacity:.6}
+label b{color:#982337}aside{padding:16px;background:#f5e7ce;border-radius:10px}

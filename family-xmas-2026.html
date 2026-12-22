@@ -1,0 +1,64 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Xmas 2026</title><link rel="stylesheet" href="christmas.css">
+<header><div class="wrap"><a href="./">← All Christmas charts</a>
+<h1>Family Xmas 2026</h1><small>✦ FRIDAY 25 DECEMBER ✦</small>
+<p>5 people · 2 ovens · 4 hob rings</p>
+<h2 id="target" aria-live="polite"></h2>
+<button id="later">+5 min</button> <button id="reset">Reset to 2:30 pm</button>
+</div></header>
+<main><aside>Turkey timing assumes 130 minutes. Enter your pack’s roasting time and use its oven temperature. The plan allows 25 minutes to rest and 10 to carve. Adjust the schedule only for tasks you haven’t started. Keep separate timers for food already cooking.</aside>
+<p>Turkey roasting minutes <input style="width:78px;height:40px;font:inherit" id="minutes" type="number" min="1" max="600" value="130" aria-label="Turkey roasting minutes"></p>
+<div id="chart"></div>
+<h2>Christmas Eve</h2>
+<p>Blanch 1 cauliflower in florets for 4 minutes and drain. Melt 35 g butter, stir in 35 g flour for 2 minutes, gradually whisk in 450 ml milk and simmer for 5 minutes. Stir in 120 g cheddar, pour over the florets and top with extra cheese. Cool and refrigerate within 2 hours. Use a dish suitable for fridge-to-oven cooking.</p>
+<h2>Christmas Day ✦ Cooking checklist</h2>
+<div id="steps"></div>
+<p><a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene">UK Christmas food safety guidance</a></p></main>
+<script>
+const el=id=>document.getElementById(id)
+let delay=0, roast=130, done={}
+try{const s=JSON.parse(localStorage.family26);delay=s.delay;roast=s.roast;done=s.done}catch{}
+function save(){try{localStorage.family26=JSON.stringify({delay,roast,done})}catch{}}
+function draw(){
+const end=870+delay, start=35+roast, span=Math.max(165,start+15)
+const clock=m=>new Date((end-m)*60000).toISOString().slice(11,16)
+el('target').textContent='Serve at '+clock(0)
+el('minutes').value=roast
+el('chart').innerHTML=[
+['Oven 1 · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,35],['Cauliflower cheese',35,5],['Sage & onion stuffing',30,5]]],
+['Oven 2 · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5]]],
+['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',35,10],['Turkey gravy',28,10],['Carrots',20,5],['Peas',10,5],['Carve & plate',10,0]]]
+].map(([title,color,rows])=>'<h2>'+title+'</h2><div class="row"><b>Duration</b><div class="axis">'+[span,Math.round(span/2),0].map(t=>'<span>'+clock(t)+'</span>').join('')+'</div></div>'+rows.map(([name,a,b])=>'<div class="row"><div>'+name+' · '+(a-b)+'m<time>'+clock(a)+' – '+clock(b)+'</time></div><div class="track"><div style="background:'+color+';margin-left:'+100*(span-a)/span+'%;width:'+100*(a-b)/span+'%"></div></div></div>').join('')).join('')
+const tasks=[
+[start+15,'Preheat oven 1 as directed on the turkey pack. Prepare the turkey, then wash hands and clean surfaces.'],
+[start,'Roast the turkey for '+roast+' minutes, following the pack instructions.'],
+[165,'Thinly slice a small red cabbage, an onion and an apple.'],
+[145,'Cover and gently braise cabbage, onion and apple with 2 tbsp cider vinegar, 1 tbsp brown sugar and 150 ml water for 135 minutes. Stir every 30 minutes and top up water if needed.'],
+[125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly.'],
+[100,'Boil salted water for the potatoes.'],
+[95,'Parboil potatoes for 10 minutes.'],
+[90,'Heat oven 2 to 200°C fan or 220°C conventional with 4 tbsp roasting oil in a large tray.'],
+[85,'Drain potatoes, shake to roughen edges and steam dry for 10 minutes.'],
+[75,'Carefully coat potatoes in hot oil. Roast for 70 minutes.'],
+[55,'Toss parsnips with oil, salt and pepper on a separate tray.'],
+[50,'Roast parsnips on the second shelf for 45 minutes.'],
+[47,'Prepare one 170 g pack of sage and onion stuffing mix as directed. Shape into small balls on a greased tray. Check the pack allows 25 minutes at 180°C fan.'],
+[40,'Turn potatoes.'],
+[35,'Check the thickest parts of the turkey away from bone for 75°C for 30 seconds. If underdone, keep cooking and delay serving. Once cooked, rest loosely covered and save juices. Set oven 1 to 180°C fan or 200°C conventional and bake cauliflower cheese for 30 minutes.'],
+[30,'Bake stuffing on the other shelf of oven 1 for 25 minutes, following pack directions.'],
+[28,'Stir 2 tbsp flour into 2 tbsp turkey fat over medium heat for 2 minutes.'],
+[26,'Whisk in 500 ml hot turkey stock and skimmed juices. Bring to a boil, then simmer and stir until thickened.'],
+[23,'Bring water to the boil for carrots.'],
+[20,'Boil carrots for 15 minutes. Turn parsnips and drizzle with 1 tbsp honey for their last 15 minutes.'],
+[13,'Boil water for peas. Warm serving dishes.'],
+[10,'Check cabbage and gravy, keep both hot. Cook 350 g frozen peas for 5 minutes or as directed. Start carving the turkey.'],
+[5,'Drain peas and carrots. Check stuffing and cauliflower cheese are steaming hot throughout. Transfer the four oven dishes to the table and pour gravy into a jug.'],
+[0,'Serve Christmas dinner.']]
+el('steps').innerHTML=tasks.map(([m,t],i)=>({m,t,i})).sort((a,b)=>b.m-a.m).map(({m,t,i})=>'<label><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')
+}
+el('steps').onchange=e=>{done[e.target.dataset.id]=e.target.checked;save()}
+el('later').onclick=()=>{delay+=5;save();draw()}
+el('reset').onclick=()=>{delay=0;save();draw()}
+el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
+draw()
+</script></html>

@@ -4,3 +4,12 @@
 #owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
 #owners label{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8px;font:500 15px/1.25 system-ui;padding:6px 0;color:#163c30;border-bottom:1px solid #e4ddcc}
 #owners input{box-sizing:border-box;width:100%;min-width:0;height:42px;background:white;color:#163c30;border:1px solid #abae9d;border-radius:8px;padding:8px;font:16px system-ui;margin:0}
+#alerts,#cue{background:#fff8e8;color:#14392d;border:1px solid #cfac6a;border-radius:14px;padding:16px;margin:16px 0;font:16px/1.45 system-ui}
+#alerts button,#cue button,#alerts select{background:#164c3a;color:white;border:0;border-radius:8px;margin:3px;padding:10px;font:600 16px system-ui;cursor:pointer;max-width:100%;min-height:44px}
+#alerts select{width:100%;margin:8px 0;background:#fff;color:#14392d;border:1px solid #bba77c}
+#alerts button[aria-pressed=true]{background:#a4233e}
+#cue{margin:auto;text-align:center;width:min(92%,460px);box-sizing:border-box}
+#cue::backdrop{background:#092119bb}
+#cue canvas{width:160px;max-width:100%;image-rendering:pixelated}
+#cue p{margin:12px 0;text-align:left}
+#cue h2{font:bold 26px Georgia;color:#14392d}

@@ -7,7 +7,7 @@
 <button id="later">+5 min</button> <button id="reset">Reset to 2:30 pm</button>
 </div></header>
 <main><link rel="stylesheet" href="owners.css">
-<details class="assignments" open><summary>Who’s cooking what?</summary>
+<div id="alerts"></div><details class="assignments" open><summary>Who’s cooking what?</summary>
 <p id="owner-note">Names save in this browser only.</p><div id="owners"></div></details>
 <script src="owners.js"></script>
 <aside>Turkey timing assumes 130 minutes. Enter your pack’s roasting time and use its oven temperature. The plan allows 25 minutes to rest and 10 to carve. Adjust the schedule only for tasks you haven’t started. Keep separate timers for food already cooking.</aside>
@@ -23,7 +23,7 @@ const el=id=>document.getElementById(id)
 let delay=0, roast=130, done={}
 try{const s=JSON.parse(localStorage.family26);delay=s.delay;roast=s.roast;done=s.done}catch{}
 function save(){try{localStorage.family26=JSON.stringify({delay,roast,done})}catch{}}
-showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing'].map(name=>[name,name]))
+showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz'].map(name=>[name,name]))
 function draw(){
 const end=870+delay, start=35+roast, span=Math.max(165,start+15)
 const clock=m=>new Date((end-m)*60000).toISOString().slice(11,16)
@@ -59,11 +59,13 @@ const tasks=[
 [10,'Check cabbage and gravy, keep both hot. Cook 350 g frozen peas for 5 minutes or as directed. Start carving the turkey.'],
 [5,'Drain peas and carrots. Check stuffing and cauliflower cheese are steaming hot throughout. Transfer the four oven dishes to the table and pour gravy into a jug.'],
 [0,'Serve Christmas dinner.']]
-el('steps').innerHTML=tasks.map(([m,t],i)=>({m,t,i})).sort((a,b)=>b.m-a.m).map(({m,t,i})=>'<label><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')
+const rows=tasks.map(([m,t],i)=>({m,t,i}))
+for(let m=span;m>=0;m-=30)rows.push({m,t:'Offer Buck’s Fizz or sparkling orange juice.',i:'fizz'+(span-m)})
+el('steps').innerHTML=rows.sort((a,b)=>b.m-a.m).map(({m,t,i})=>'<label><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')
 }
 el('steps').onchange=e=>{done[e.target.dataset.id]=e.target.checked;save()}
 el('later').onclick=()=>{delay+=5;save();draw()}
 el('reset').onclick=()=>{delay=0;save();draw()}
 el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
 draw()
-</script></html>
+</script><script src="alerts.js"></script></html>

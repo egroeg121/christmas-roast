@@ -134,7 +134,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
    </div>
   </div>
   <link rel="stylesheet" href="owners.css">
-<details class="assignments" open><summary>Who’s cooking what?</summary>
+<div id="alerts"></div><details class="assignments" open><summary>Who’s cooking what?</summary>
 <p id="owner-note">Names save in this browser only.</p><div id="owners"></div></details>
 <script src="owners.js"></script>
 <div class="board scroll" style="overflow-x:auto">
@@ -355,7 +355,7 @@ function stepRow(s,showDish){
  const when=typeof s.at==='number'?`<div class="when">${clock(s.at)}<small>${rel(s.at)}</small></div>`:`<div class="when">${s.p==='fri'?s.at:s.at.split(' ')[0]}<small>${s.p==='fri'?'Sat 12 Dec':(s.at.split(' ')[1]+' Dec'+(s.sub?', '+s.sub:''))}</small></div>`;
  const meta=showDish&&d?`<div class="meta"><button type="button" class="dl" data-d="${s.d}">${tag(d.t)}</button><span>${esc(d.n)}</span></div>`:'';
  const dim=st.sel&&s.d!==st.sel&&s.d!=='all'?' dim':'';
- return `<div class="step${done?' done':''}${dim}">${when}<input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="Done"><div class="tx">${esc(s.x)}${meta}</div></div>`;
+ return `<div data-timed="${typeof s.at==='number'}" class="step${done?' done':''}${dim}">${when}<input type="checkbox" data-k="${esc(k)}" ${done?'checked':''} aria-label="Done"><div class="tx">${esc(s.x)}${meta}</div></div>`;
 }
 function sheet(){
  const all=steps();
@@ -413,5 +413,5 @@ setInterval(gantt,60000);
 render();lists();jobs();
 }
 </script>
-</body>
+<script src="alerts.js"></script></body>
 </html>

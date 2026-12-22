@@ -21,8 +21,9 @@
 <script>
 const el=id=>document.getElementById(id)
 let delay=0, roast=170, done={}
-try{const s=JSON.parse(localStorage.family26);delay=s.delay;if(s.turkeyPlan===2)roast=s.roast;done=s.done}catch{}
-function save(){try{localStorage.family26=JSON.stringify({delay,roast,done,turkeyPlan:2})}catch{}}
+const liveMode=location.search.includes("live=1")&&location.protocol==="http:"&&location.port==="8425"
+if(!liveMode)try{const s=JSON.parse(localStorage.family26);delay=s.delay;if(s.turkeyPlan===2)roast=s.roast;done=s.done}catch{}
+function save(){if(liveMode)return;try{localStorage.family26=JSON.stringify({delay,roast,done,turkeyPlan:2})}catch{}}
 showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz','Brussels sprouts','Pigs in blankets'].map(name=>[name,name]))
 function draw(){
 const end=870+delay, start=55+roast, span=Math.max(165,start+15)
@@ -71,8 +72,8 @@ for(let m=span;m>=0;m-=30)rows.push({m,dishes:'Buck’s Fizz',t:'Offer Buck’s 
 el('steps').innerHTML=rows.sort((a,b)=>b.m-a.m).map(({m,t,i,dishes})=>'<label data-dishes="'+dishes+'"><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')
 }
 el('steps').onchange=e=>{done[e.target.dataset.id]=e.target.checked;save()}
-el('later').onclick=()=>{delay+=5;save();draw()}
+el('later').onclick=()=>{delay=Math.min(720,delay+5);save();draw()}
 el('reset').onclick=()=>{delay=0;save();draw()}
 el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
 draw()
-</script><script src="alerts.js?v=cooks1"></script></html>
+</script><script src="sync.js"></script><script src="alerts.js?v=late2"></script></html>

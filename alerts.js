@@ -63,6 +63,19 @@ function refresh(){
  menu.replaceChildren(...items.map((s,i)=>new Option(s.time+' · '+s.text,i)))
  if(old&&items[old])menu.value=old
 }
+const pending=new Map()
+const idOf=s=>s.tick.dataset.id ?? s.tick.dataset.k
+const status=document.createElement('div')
+status.setAttribute('role','status')
+host.append(status)
+function describe(name){
+ const n=name.toLowerCase()
+ if(n==='georgio')return 'Ho ho ho, Santa Georgio'
+ if(n==='mum')return 'Christmas tree captain Mum'
+ if(['ozza','ollie','ollie the grinch'].includes(n))return 'Ozza the Grinch'
+ if(['woz','wooz'].includes(n))return 'Reindeer '+name
+ return name
+}
 function show(group,preview){
  const title=(preview?'Preview · ':'Kitchen · ')+group[0].time
  get('cue-title').textContent=title
@@ -75,7 +88,7 @@ function show(group,preview){
  const spoken=[]
  for(const s of group){
   const names=[...new Set(s.dishes.map(d=>cooks.get(d)).filter(Boolean))]
-  const who=new Intl.ListFormat('en-GB').format(names)
+  const who=new Intl.ListFormat('en-GB').format(names.map(describe))
   const p=document.createElement('p')
   if(who){
    const heading=document.createElement('strong')
@@ -84,6 +97,19 @@ function show(group,preview){
   }
   p.append(s.text)
   body.append(art(s.text),p)
+  const late=document.createElement('button')
+  late.textContent='Late +5 min'
+  late.onclick=()=>{
+   const due=Date.now()+300000
+   pending.set(idOf(s),due)
+   const when=new Date(due).toLocaleTimeString('en-GB',{timeZone:'Europe/London'})
+   status.textContent='Reminder set for '+when+' UK time. Dinner time unchanged.'
+   late.textContent='Deferred until '+when
+   late.disabled=true
+   synth?.cancel()
+   if(!body.querySelector('button:enabled'))box.close()
+  }
+  body.append(late)
   spoken.push(who ? who+', '+s.text : s.text)
  }
  message=title+'. '+spoken.join(' ')
@@ -93,11 +119,23 @@ function show(group,preview){
 }
 get('preview').onclick=()=>{if(items[menu.value])show([items[menu.value]],true)}
 function check(){
- if(!armed)return
  const now=new Date().toISOString().slice(0,16)
- if(!now.startsWith(family?'2026-12-25':'2026-12-13')||last===now)return
- const due=items.filter(s=>s.time===now.slice(11)&&!s.tick.checked)
- if(due.length){last=now;show(due,false)}
+ const today=now.startsWith(family?'2026-12-25':'2026-12-13')
+ const due=items.filter(s=>{
+  const id=idOf(s)
+  if(pending.has(id)){
+   if(s.tick.checked){pending.delete(id);return false}
+   if(pending.get(id)>Date.now())return false
+   pending.delete(id)
+   return true
+  }
+  return armed&&today&&last!==now&&s.time===now.slice(11)&&!s.tick.checked
+ })
+ if(due.length){
+  last=now
+  if(!pending.size)status.textContent=''
+  show(due.map(s=>({...s,time:now.slice(11)})),false)
+ }
 }
 refresh()
 new MutationObserver(refresh).observe(get('steps'),{childList:true})

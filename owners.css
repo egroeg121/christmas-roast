@@ -13,3 +13,12 @@
 #cue canvas{width:160px;max-width:100%;image-rendering:pixelated}
 #cue p{margin:12px 0;text-align:left}
 #cue h2{font:bold 26px Georgia;color:#14392d}
+.cook-key{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.cook-key span{font:600 14px system-ui;border-radius:20px;padding:6px 10px}
+[data-cook="wooz"]{--tint:#f6e5d5;--motif:"🦌 "}
+[data-cook="mum"]{--tint:#dceee4;--motif:"🎄🔴 "}
+[data-cook="ollie"]{--tint:#e9f1cc;--motif:"💚 "}
+.cook-key span,#owners label[data-cook]:not([data-cook=""]),#chart .row[data-cook]:not([data-cook=""]){background:var(--tint);color:#163c30}
+.cook-key span:before,#owners label span:before,#chart .row>div:first-child:before{content:var(--motif, "");font-size:14px}
+#owners label{padding:6px 8px;border-radius:8px}
+#chart .row[data-cook]:not([data-cook=""]){border-radius:8px;box-shadow:0 0 0 3px var(--tint)}

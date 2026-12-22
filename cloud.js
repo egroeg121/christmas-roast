@@ -57,13 +57,21 @@ el('minutes').onchange=e=>{
 }
 const form=document.createElement('form')
 form.hidden=true
-form.innerHTML='<p>Guest sign-in · Hint <b>who_is_best_son</b></p><input type="password" aria-label="Family password" required autocomplete="current-password" style="width: min(100%,240px);height:44px;font:inherit;padding:6px"> <button>Join as guest</button><p role="status"></p>'
+form.innerHTML='<p>Guest sign-in · Hint <b>who_is_best_son</b></p><input type="text" aria-label="Family password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width: min(65%,240px);height:44px;font:inherit;padding:6px"> <button type="button" id="visibility" aria-label="Hide password">Hide</button><br><button type="submit">Join as guest</button><p role="status"></p>'
 status.before(form)
+const visibility=form.querySelector('#visibility')
+visibility.onclick=()=>{
+ const input=form.querySelector('input')
+ input.type=input.type==='text'?'password':'text'
+ visibility.textContent=input.type==='text'?'Hide':'Show'
+ visibility.setAttribute('aria-label',visibility.textContent+' password')
+ input.focus()
+}
 const info=form.lastChild
 form.onsubmit=async event=>{
  event.preventDefault()
  const input=form.querySelector('input')
- const submit=form.querySelector('button')
+ const submit=form.querySelector('[type=submit]')
  if(submit.disabled)return
  submit.disabled=true
  try{

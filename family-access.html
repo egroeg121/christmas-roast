@@ -3,10 +3,10 @@
 <header><div class="wrap"><h1>Family access</h1>Christmas 2026 · Firebase Realtime Database</div></header>
 <main>
 <h2>1. Choose the cooks</h2>
-<p>Enter your own Google email and everyone else who can view and edit the shared plan. Use the address shown by Google when signing in. This page builds rules in your browser and does not submit the addresses.</p>
+<p>Enter your own Google email first. Only the first address can see guest login activity. Then list everyone else who can view and edit the shared plan. Use the address shown by Google when signing in. This page builds rules in your browser and does not submit the addresses.</p>
 <label style="display:block">Google email addresses, one per line
 <textarea id="emails" autocomplete="off" spellcheck="false" rows="5" style="display:block;width:100%;font:inherit"></textarea></label>
-<label style="display:block">Optional family password for guests
+<label style="display:block">Family password · required for guest access
 <input type="password" id="guest" autocomplete="new-password" style="width:100%;height:44px;font:inherit"></label>
 <p>Keep the generated rules private. Publishing new rules renews guest access, so previous guests must sign in again. After 12 failed guesses across all devices, delete only <code>guestAttempts</code> in Firebase’s Data tab to unlock. Google sign-in remains available.</p>
 <button id="generate">Create and copy rules</button>
@@ -16,7 +16,7 @@
 <p>Open the <a href="https://console.firebase.google.com/project/cooking-gantt-charts/database/cooking-gantt-charts-default-rtdb/rules" target="_blank" rel="noreferrer">Realtime Database rules</a>. Replace the initial locked rules and click <b>Publish</b>. If you already have other rules, merge the plans section to preserve them.</p>
 <h2>3. Open the plan</h2>
 <a href="family-xmas-2026.html?shared=1">Sign in to Family Xmas 2026 →</a>
-<p>To change access, regenerate the rules with the full updated list and publish again.</p>
+<p>The organiser can open Guest login activity after signing in with Google. Failed entries are cleared on unlock. To change access, regenerate the rules with the full updated list and publish again.</p>
 </main>
 <script src="family-key.js"></script><script>
 const emails=document.getElementById('emails'),output=document.getElementById('rules'),notice=document.getElementById('notice')
@@ -30,27 +30,33 @@ document.getElementById('generate').onclick=async()=>{
  }
  const allowed=addresses.map(a=>"auth.token.email === '"+a+"'").join(' || ')
  let access="auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && ("+allowed+")"
+ const admin="auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && auth.token.email === '"+addresses[0]+"'"
  const rules={}
  if(guest.value){
+  const since=Date.now()
   const key=await familyKey(guest.value)
-  guest.value=''
+
   const anon="auth != null && auth.token.firebase.sign_in_provider === 'anonymous'"
   const index="$slot.matches(/^([0-9]|1[01])$/)"
   const match="auth.uid + ':"+key+"'"
   // Only committed guesses can authorise a grant. Incorrect slots cannot be reused.
+  rules.guestSetupV2={'.read':anon}
   rules.guestAttempts={'$slot':{
-   '.write':anon+" && "+index+" && ((!data.exists() && newData.exists()) || (!newData.exists() && data.val() === "+match+"))",
-   '.validate':"newData.isString() && newData.val().length === auth.uid.length + 65 && newData.val().beginsWith(auth.uid + ':')"
+   '.write':anon+" && "+index+" && ((!data.exists() && newData.exists()) || (!newData.exists() && data.child('proof').val() === "+match+"))",
+   '.validate':"newData.hasChildren(['proof','at'])",
+   proof:{'.validate':"newData.isString() && newData.val().length === auth.uid.length + 65 && newData.val().beginsWith(auth.uid + ':')"},
+   at:{'.read':admin,'.validate':"newData.val() === now"},
+   '$other':{'.validate':false}
   }}
-  const checks=Array.from({length:12},(_,i)=>"(newData.child('slot').val() === "+i+" && root.child('guestAttempts/"+i+"').val() === "+match+")")
-  rules.guestGrants={'$uid':{
-   '.write':anon+" && auth.uid === $uid && ("+checks.join(' || ')+")",
+  const checks=Array.from({length:12},(_,i)=>"(newData.child('slot').val() === "+i+" && root.child('guestAttempts/"+i+"/proof').val() === "+match+")")
+  rules.guestGrants={'.read':admin,'$uid':{
+   '.write':anon+" && (!data.exists() || data.child('issued').val() < "+since+") && auth.uid === $uid && ("+checks.join(' || ')+")",
    '.validate':"newData.hasChildren(['slot','issued']) && newData.child('issued').val() === now",
    'slot':{'.validate':'newData.isNumber()'},
    'issued':{'.validate':'newData.isNumber()'},
    '$other':{'.validate':false}
   }}
-  access="("+access+") || ("+anon+" && root.child('guestGrants').child(auth.uid).child('issued').val() >= "+Date.now()+")"
+  access="("+access+") || ("+anon+" && root.child('guestGrants').child(auth.uid).child('issued').val() >= "+since+")"
  }
  const integer=(low,high)=>({'.validate':"newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= "+low+" && newData.val() <= "+high})
  const plan={

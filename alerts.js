@@ -57,6 +57,7 @@ function refresh(){
  items=[...document.querySelectorAll(family?'#steps label':'#steps [data-timed="true"]')].map(row=>({
  time:row.querySelector(family?'b':'.when').firstChild.textContent.trim(),
  text:row.querySelector(family?'span':'.tx').firstChild.textContent.trim(),
+ dishes:family ? row.dataset.dishes.split('|') : [row.querySelector('.meta > span')?.textContent],
  tick:row.querySelector('input')
  }))
  menu.replaceChildren(...items.map((s,i)=>new Option(s.time+' · '+s.text,i)))
@@ -67,8 +68,25 @@ function show(group,preview){
  get('cue-title').textContent=title
  const body=box.querySelector('section')
  body.replaceChildren()
- for(const s of group){const p=document.createElement('p');p.textContent=s.text;body.append(art(s.text),p)}
- message=title+'. '+group.map(s=>s.text).join(' ')
+ const cooks=new Map([...document.querySelectorAll('#owners label')].map(label=>{
+  const name=label.querySelector('input').value.trim()
+  return [label.firstChild.textContent,/^mum+$/i.test(name)?'Mum':name]
+ }))
+ const spoken=[]
+ for(const s of group){
+  const names=[...new Set(s.dishes.map(d=>cooks.get(d)).filter(Boolean))]
+  const who=new Intl.ListFormat('en-GB').format(names)
+  const p=document.createElement('p')
+  if(who){
+   const heading=document.createElement('strong')
+   heading.textContent=who
+   p.append(heading,document.createElement('br'))
+  }
+  p.append(s.text)
+  body.append(art(s.text),p)
+  spoken.push(who ? who+', '+s.text : s.text)
+ }
+ message=title+'. '+spoken.join(' ')
  if(!box.open)box.showModal()
  box.scrollTop=0
  if(voice)speak(message)

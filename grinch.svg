@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="66" viewBox="0 0 106 66" color="#71a213" fill="currentColor">
+ <g opacity=".15"><g id="icon" transform="translate(8 3) scale(.78)"><path d="M14 6L10 0L18 4L23 1L21 7Q25 8 27 15Q36 19 27 25Q16 36 4 24Q-2 19 5 15Q6 6 14 6Z"/><path d="M6 12L14 16M26 12L18 16M6 19Q19 30 26 18" stroke="#194629" fill="none" stroke-width="2.5"/></g>
+ <use href="#icon" x="53" y="32"/>
+ <path d="M55 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM20 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+ <circle cx="91" cy="21" r="2"/><circle cx="43" cy="39" r="2"/></g></svg>

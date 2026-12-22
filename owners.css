@@ -15,16 +15,21 @@
 #cue h2{font:bold 26px Georgia;color:#14392d}
 .cook-key{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .cook-key span{font:600 14px system-ui;border-radius:20px;padding:6px 10px}
-[data-cook="wooz"]{--tint:#f6e5d5;--motif:"🦌 "}
-[data-cook="mum"]{--tint:#dceee4;--motif:"🎄🔴 "}
-[data-cook="ollie"]{--tint:#e9f1cc;--motif:"💚 "}
-.cook-key span,#owners label[data-cook]:not([data-cook=""]),#chart .row[data-cook]:not([data-cook=""]){background:var(--tint);color:#163c30}
+[data-cook="wooz"]{--motif:"🦌 "}
+[data-cook="mum"]{--motif:"🎄🔴 "}
+[data-cook="ollie"]{--motif:"💚 "}
+.cook-key span,#owners label[data-cook]:not([data-cook=""]),#chart .row[data-cook]:not([data-cook=""]){color:#163c30}
 .cook-key span:before,#owners label span:before,#chart .row>div:first-child:before{content:var(--motif, "");font-size:14px}
 #owners label{padding:6px 8px;border-radius:8px}
-#chart .row[data-cook]:not([data-cook=""]){border-radius:8px;box-shadow:0 0 0 3px var(--tint)}
-[data-cook="georgio"]{--tint:#f9dede;--motif:"🎅 "}
-#steps [data-dishes]{padding:12px 8px;border-radius:8px;margin:3px 0;background:var(--tint,transparent)}
-#steps [data-cook="team"]{background:#f6ecd6}
+#chart .row[data-cook]:not([data-cook=""]){border-radius:8px;}
+[data-cook="georgio"]{--motif:"🎅 "}
+#steps [data-dishes]{padding:12px 8px;border-radius:8px;margin:3px 0;}
+
 .cook-tags{grid-column:3;display:flex;flex-wrap:wrap;gap:5px}
 .cook-tags:empty{display:none}
-.cook-tags strong{font:600 13px system-ui;padding:3px 8px;background:var(--tint);border:1px solid #183e3526;border-radius:18px}
+.cook-tags strong{font:600 13px system-ui;padding:3px 8px;border:1px solid #183e3526;border-radius:18px}
+[data-cook="wooz"]{background-image:url(reindeer.svg);background-repeat:repeat;background-position:center}
+[data-cook="mum"]{background-image:url(tree.svg);background-repeat:repeat;background-position:center}
+[data-cook="ollie"]{background-image:url(grinch.svg);background-repeat:repeat;background-position:center}
+[data-cook="georgio"]{background-image:url(santa.svg);background-repeat:repeat;background-position:center}
+[data-cook="team"]{background-image:url(star.svg);background-repeat:repeat;background-position:center}

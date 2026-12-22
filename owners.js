@@ -45,6 +45,7 @@ function applyChristmasColours() {
     const main = {'Rest turkey':'Turkey','Carve & plate':'Turkey','Parboil potatoes':'Roast potatoes'}[dish] || dish
     row.dataset.cook = colours.get(main) || ''
   }
+  colourChecklist()
 }
 const ownerList = document.getElementById('owners')
 ownerList.insertAdjacentHTML('beforebegin', '<datalist id="cook-names"><option value="GEORGIO"><option value="Woz"><option value="Mummmmmmmm"><option value="Ozza"></datalist><div class="cook-key"><span data-cook="wooz">Woz</span><span data-cook="mum">Mummmmmmmm</span><span data-cook="ollie">Ozza the Grinch</span><span data-cook="georgio">GEORGIO · Santa</span></div>')
@@ -54,5 +55,30 @@ observer.observe(ownerList, {childList:true})
 document.addEventListener('DOMContentLoaded', () => {
   const chart = document.getElementById('chart')
   if (chart) observer.observe(chart, {childList:true})
+  if (chart) observer.observe(document.getElementById("steps"), {childList:true})
   applyChristmasColours()
 })
+
+function colourChecklist() {
+  const cooks = new Map()
+  for (const label of ownerList.querySelectorAll('label')) {
+    cooks.set(label.firstChild.textContent, label.dataset.cook)
+  }
+  const badges = {wooz:'🦌 Woz', mum:'🎄 Mum', ollie:'💚 Ozza', georgio:'🎅 GEORGIO'}
+  for (const step of document.querySelectorAll('#steps [data-dishes]')) {
+    const people = [...new Set(step.dataset.dishes.split('|').map(d=>cooks.get(d)).filter(Boolean))]
+    step.dataset.cook = people.length===1 ? people[0] : people.length ? 'team' : ''
+    let tags = step.querySelector('.cook-tags')
+    if (!tags) {
+      tags = document.createElement('div')
+      tags.className = 'cook-tags'
+      step.append(tags)
+    }
+    tags.replaceChildren(...people.map(person=>{
+      const chip=document.createElement('strong')
+      chip.dataset.cook=person
+      chip.textContent=badges[person]
+      return chip
+    }))
+  }
+}

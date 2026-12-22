@@ -30,27 +30,27 @@ const clock=m=>new Date((end-m)*60000).toISOString().slice(11,16)
 el('target').textContent='Serve at '+clock(0)
 el('minutes').value=roast
 el('chart').innerHTML=[
-['Oven 1 · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,35],['Cauliflower cheese',35,5],['Sage & onion stuffing',30,5]]],
-['Oven 2 · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5],['Pigs in blankets',35,5]]],
+['Bottom oven · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,35],['Cauliflower cheese',35,5],['Sage & onion stuffing',30,5]]],
+['Top oven · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5],['Pigs in blankets',35,5]]],
 ['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',35,10],['Turkey gravy',28,10],['Carrots',20,5],['Brussels sprouts',12,5],['Peas',10,5],['Carve & plate',10,0]]]
 ].map(([title,color,rows])=>'<h2>'+title+'</h2><div class="row"><b>Duration</b><div class="axis">'+[span,Math.round(span/2),0].map(t=>'<span>'+clock(t)+'</span>').join('')+'</div></div>'+rows.map(([name,a,b])=>'<div class="row"><div>'+name+' · '+(a-b)+'m<time>'+clock(a)+' – '+clock(b)+'</time></div><div class="track"><div style="background:'+color+';margin-left:'+100*(span-a)/span+'%;width:'+100*(a-b)/span+'%"></div></div></div>').join('')).join('')
 const tasks=[
-[start+15,'Preheat oven 1 as directed on the turkey pack. Prepare the turkey, then wash hands and clean surfaces.'],
-[start,'Roast the turkey for '+roast+' minutes, following the pack instructions.'],
+[start+15,'Preheat the bottom oven as directed on the turkey pack. Prepare the turkey, then wash hands and clean surfaces.'],
+[start,'Roast the turkey in the bottom oven for '+roast+' minutes, following the pack instructions.'],
 [165,'Thinly slice a small red cabbage, an onion and an apple.'],
 [145,'Cover and gently braise cabbage, onion and apple with 2 tbsp cider vinegar, 1 tbsp brown sugar and 150 ml water for 135 minutes. Stir every 30 minutes and top up water if needed.'],
 [125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly. Trim 400 g Brussels sprouts and halve large ones.'],
 [100,'Boil salted water for the potatoes.'],
 [95,'Parboil potatoes for 10 minutes.'],
-[90,'Heat oven 2 to 200°C fan or 220°C conventional with 4 tbsp roasting oil in a large tray.'],
+[90,'Heat the top oven to 200°C fan or 220°C conventional with 4 tbsp roasting oil in a large tray.'],
 [85,'Drain potatoes, shake to roughen edges and steam dry for 10 minutes.'],
-[75,'Carefully coat potatoes in hot oil. Roast for 70 minutes.'],
+[75,'Carefully coat potatoes in hot oil. Roast in the top oven for 70 minutes.'],
 [55,'Toss parsnips with oil, salt and pepper on a separate tray.'],
-[50,'Roast parsnips for 45 minutes. Leave space beside them for a separate rimmed tray of pigs in blankets on the lower shelf.'],
+[50,'Roast parsnips in the top oven for 45 minutes. Leave space beside them for a separate rimmed tray of pigs in blankets on the lower shelf.'],
 [47,'Prepare one 170 g pack of sage and onion stuffing mix as directed. Shape into small balls on a greased tray. Check the pack allows 25 minutes at 180°C fan.'],
 [40,'Turn potatoes.'],
-[35,'Check the thickest parts of the turkey away from bone for 75°C for 30 seconds. If underdone, keep cooking and delay serving. Once cooked, rest loosely covered and save juices. Set oven 1 to 180°C fan or 200°C conventional and bake cauliflower cheese for 30 minutes.'],
-[30,'Bake stuffing on the other shelf of oven 1 for 25 minutes, following pack directions.'],
+[35,'Check the thickest parts of the turkey away from bone for 75°C for 30 seconds. If underdone, keep cooking and delay serving. Once cooked, rest loosely covered and save juices. Set the bottom oven to 180°C fan or 200°C conventional and bake cauliflower cheese for 30 minutes.'],
+[30,'Bake stuffing on the other shelf of the bottom oven for 25 minutes, following pack directions.'],
 [28,'Stir 2 tbsp flour into 2 tbsp turkey fat over medium heat for 2 minutes.'],
 [26,'Whisk in 500 ml hot turkey stock and skimmed juices. Bring to a boil, then simmer and stir until thickened.'],
 [23,'Bring water to the boil for carrots.'],
@@ -61,7 +61,7 @@ const tasks=[
 [0,'Serve Christmas dinner.'],
 [12,'Add the Brussels sprouts to the carrots. Boil together for 7 minutes, until just tender.'],
 [45,'Check that the pack of 10 pigs in blankets allows 30 minutes at 200°C fan or 220°C conventional. If different, count back from the planned oven finish.'],
-[35,'Put 10 pigs in blankets on their own rimmed tray beside the parsnips in oven 2. Roast for 30 minutes according to the pack. Wash hands after handling raw meat.'],
+[35,'Put 10 pigs in blankets on their own rimmed tray beside the parsnips in the top oven. Roast for 30 minutes according to the pack. Wash hands after handling raw meat.'],
 [20,'Turn the pigs in blankets using tongs. Keep the tongs separate from cooked food.'],
 [5,'Check the centre of the thickest sausage reaches 75°C for 30 seconds. Continue cooking if needed. Use clean tongs to serve.']]
 const rows=tasks.map(([m,t],i)=>({m,t,i}))

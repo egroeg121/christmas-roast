@@ -1,0 +1,41 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Christmas · Firebase access</title><link rel="stylesheet" href="christmas.css">
+<header><div class="wrap"><h1>Family access</h1>Christmas 2026 · Firebase Realtime Database</div></header>
+<main>
+<h2>1. Choose the cooks</h2>
+<p>Enter your own Google email and everyone else who can view and edit the shared plan. Use the address shown by Google when signing in. This page builds rules in your browser and does not submit the addresses.</p>
+<label style="display:block">Google email addresses, one per line
+<textarea id="emails" autocomplete="off" spellcheck="false" rows="5" style="display:block;width:100%;font:inherit"></textarea></label>
+<button id="generate">Create and copy rules</button>
+<p role="status" id="notice"></p>
+<details><summary>Review or manually copy rules</summary><textarea id="rules" readonly rows="16" style="width:100%"></textarea></details>
+<h2>2. Publish in Firebase</h2>
+<p>Open the <a href="https://console.firebase.google.com/project/cooking-gantt-charts/database/cooking-gantt-charts-default-rtdb/rules" target="_blank" rel="noreferrer">Realtime Database rules</a>. Replace the initial locked rules and click <b>Publish</b>. If you already have other rules, merge the plans section to preserve them.</p>
+<h2>3. Open the plan</h2>
+<a href="family-xmas-2026.html?shared=1">Sign in to Family Xmas 2026 →</a>
+<p>To change access, regenerate the rules with the full updated list and publish again.</p>
+</main>
+<script>
+const emails=document.getElementById('emails'),output=document.getElementById('rules'),notice=document.getElementById('notice')
+emails.oninput=()=>{output.value='';notice.textContent=''}
+document.getElementById('generate').onclick=async()=>{
+ const addresses=[...new Set(emails.value.trim().split(/[\s,;]+/))]
+ if(!addresses.every(address=>/^[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(address))){
+  notice.textContent='Check the addresses and include at least one Google account.'
+  return
+ }
+ const allowed=addresses.map(a=>"auth.token.email === '"+a+"'").join(' || ')
+ const access="auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && ("+allowed+")"
+ const integer=(low,high)=>({'.validate':"newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= "+low+" && newData.val() <= "+high})
+ const plan={
+  '.read':access,
+  delay:{'.write':access,...integer(0,720)},
+  roast:{'.write':access,...integer(1,600)},
+  owners:{'$id':{'.write':access,'.validate':"$id.matches(/^([0-9]|1[01])$/) && newData.isString() && newData.val().length <= 80"}},
+  done:{'$id':{'.write':access,'.validate':"$id.matches(/^([0-9]|[12][0-9]|fizz[0-9]{1,3})$/) && newData.isBoolean()"}}
+ }
+ output.value=JSON.stringify({rules:{plans:{family26:plan}}},null,2)
+ try{await navigator.clipboard.writeText(output.value);notice.textContent='Copied. Paste into the Rules tab below.'}
+ catch{output.parentElement.open=true;output.select();notice.textContent='Copy the selected rules manually.'}
+}
+</script></html>

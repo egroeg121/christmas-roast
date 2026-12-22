@@ -1,5 +1,7 @@
 (()=>{
+ if(shared)return
  if(location.protocol!=='http:'||location.port!=='8425')return
+ el('join').href='https://egroeg121.github.io/christmas-roast/family-xmas-2026.html?shared=1'
  const area=document.createElement('p')
  el('target').after(area)
  const link=document.createElement('a')

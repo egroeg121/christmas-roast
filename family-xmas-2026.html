@@ -5,6 +5,7 @@
 <p>5 people · 2 ovens · 4 hob rings</p>
 <h2 id="target" aria-live="polite"></h2>
 <button id="later">+5 min</button> <button id="reset">Reset to 2:30 pm</button>
+<p id="sharing"><a id="join" href="?shared=1">Open shared family plan</a></p>
 </div></header>
 <main><link rel="stylesheet" href="owners.css?v=pattern1">
 <div id="alerts"></div><details class="assignments" open><summary>Who’s cooking what?</summary>
@@ -21,7 +22,8 @@
 <script>
 const el=id=>document.getElementById(id)
 let delay=0, roast=170, done={}
-const liveMode=location.search.includes("live=1")&&location.protocol==="http:"&&location.port==="8425"
+const shared=new URLSearchParams(location.search).get('shared')==='1'
+const liveMode=shared||location.search.includes("live=1")&&location.protocol==="http:"&&location.port==="8425"
 if(!liveMode)try{const s=JSON.parse(localStorage.family26);delay=s.delay;if(s.turkeyPlan===2)roast=s.roast;done=s.done}catch{}
 function save(){if(liveMode)return;try{localStorage.family26=JSON.stringify({delay,roast,done,turkeyPlan:2})}catch{}}
 showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz','Brussels sprouts','Pigs in blankets'].map(name=>[name,name]))
@@ -76,4 +78,21 @@ el('later').onclick=()=>{delay=Math.min(720,delay+5);save();draw()}
 el('reset').onclick=()=>{delay=0;save();draw()}
 el('minutes').onchange=e=>{if(e.target.value&&e.target.validity.valid)roast=Number(e.target.value);save();draw()}
 draw()
-</script><script src="sync.js"></script><script src="alerts.js?v=late2"></script></html>
+if(shared){
+ el('join').href=location.pathname
+ el('join').textContent='Return to local plan'
+ el('owner-note').textContent='Shared plan · Names save when you leave the field.'
+ document.querySelectorAll('#owners input').forEach(input=>{
+  input.oninput=null
+  input.value=familyDefaults[input.parentNode.firstChild.textContent]||''
+ })
+ document.querySelector('main').hidden=true
+ el('later').hidden=el('reset').hidden=el('target').hidden=true
+ const status=document.createElement('p')
+ status.id='cloud-status'
+ status.setAttribute('role','status')
+ status.textContent='Loading Google sign-in…'
+ el('sharing').after(status)
+ import('./cloud.js').catch(()=>status.textContent='Could not load Firebase. Check your connection or use the local plan.')
+}
+</script><script src="sync.js?v=cloud1"></script><script src="alerts.js?v=late2"></script></html>

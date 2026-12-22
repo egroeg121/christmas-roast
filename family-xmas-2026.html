@@ -23,7 +23,7 @@ const el=id=>document.getElementById(id)
 let delay=0, roast=130, done={}
 try{const s=JSON.parse(localStorage.family26);delay=s.delay;roast=s.roast;done=s.done}catch{}
 function save(){try{localStorage.family26=JSON.stringify({delay,roast,done})}catch{}}
-showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz'].map(name=>[name,name]))
+showOwners('family26', ['Turkey','Roast potatoes','Cauliflower cheese','Honey parsnips','Red cabbage','Turkey gravy','Carrots','Peas','Sage & onion stuffing','Buck’s Fizz','Brussels sprouts'].map(name=>[name,name]))
 function draw(){
 const end=870+delay, start=35+roast, span=Math.max(165,start+15)
 const clock=m=>new Date((end-m)*60000).toISOString().slice(11,16)
@@ -32,14 +32,14 @@ el('minutes').value=roast
 el('chart').innerHTML=[
 ['Oven 1 · Turkey, then 180°C fan / 200°C conventional','#a4233e',[['Preheat',start+15,start],['Turkey',start,35],['Cauliflower cheese',35,5],['Sage & onion stuffing',30,5]]],
 ['Oven 2 · 200°C fan / 220°C conventional','#17634b',[['Preheat & heat oil',90,75],['Roast potatoes',75,5],['Honey parsnips',50,5]]],
-['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',35,10],['Turkey gravy',28,10],['Carrots',20,5],['Peas',10,5],['Carve & plate',10,0]]]
+['Hob & worktop','#ae7720',[['Red cabbage',145,10],['Parboil potatoes',95,85],['Rest turkey',35,10],['Turkey gravy',28,10],['Carrots',20,5],['Brussels sprouts',12,5],['Peas',10,5],['Carve & plate',10,0]]]
 ].map(([title,color,rows])=>'<h2>'+title+'</h2><div class="row"><b>Duration</b><div class="axis">'+[span,Math.round(span/2),0].map(t=>'<span>'+clock(t)+'</span>').join('')+'</div></div>'+rows.map(([name,a,b])=>'<div class="row"><div>'+name+' · '+(a-b)+'m<time>'+clock(a)+' – '+clock(b)+'</time></div><div class="track"><div style="background:'+color+';margin-left:'+100*(span-a)/span+'%;width:'+100*(a-b)/span+'%"></div></div></div>').join('')).join('')
 const tasks=[
 [start+15,'Preheat oven 1 as directed on the turkey pack. Prepare the turkey, then wash hands and clean surfaces.'],
 [start,'Roast the turkey for '+roast+' minutes, following the pack instructions.'],
 [165,'Thinly slice a small red cabbage, an onion and an apple.'],
 [145,'Cover and gently braise cabbage, onion and apple with 2 tbsp cider vinegar, 1 tbsp brown sugar and 150 ml water for 135 minutes. Stir every 30 minutes and top up water if needed.'],
-[125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly.'],
+[125,'Peel and chop 1.5 kg potatoes, 600 g parsnips and 500 g carrots. Cut parsnips into even wedges and slice carrots thickly. Trim 400 g Brussels sprouts and halve large ones.'],
 [100,'Boil salted water for the potatoes.'],
 [95,'Parboil potatoes for 10 minutes.'],
 [90,'Heat oven 2 to 200°C fan or 220°C conventional with 4 tbsp roasting oil in a large tray.'],
@@ -54,11 +54,12 @@ const tasks=[
 [28,'Stir 2 tbsp flour into 2 tbsp turkey fat over medium heat for 2 minutes.'],
 [26,'Whisk in 500 ml hot turkey stock and skimmed juices. Bring to a boil, then simmer and stir until thickened.'],
 [23,'Bring water to the boil for carrots.'],
-[20,'Boil carrots for 15 minutes. Turn parsnips and drizzle with 1 tbsp honey for their last 15 minutes.'],
+[20,'Boil carrots in a large pan for 15 minutes, leaving room for the sprouts. Turn parsnips and drizzle with 1 tbsp honey for their last 15 minutes.'],
 [13,'Boil water for peas. Warm serving dishes.'],
 [10,'Check cabbage and gravy, keep both hot. Cook 350 g frozen peas for 5 minutes or as directed. Start carving the turkey.'],
-[5,'Drain peas and carrots. Check stuffing and cauliflower cheese are steaming hot throughout. Transfer the four oven dishes to the table and pour gravy into a jug.'],
-[0,'Serve Christmas dinner.']]
+[5,'Drain the carrots and Brussels sprouts, toss with butter and season. Drain peas. Check stuffing and cauliflower cheese are steaming hot throughout. Transfer the four oven dishes to the table and pour gravy into a jug.'],
+[0,'Serve Christmas dinner.'],
+[12,'Add the Brussels sprouts to the carrots. Boil together for 7 minutes, until just tender.']]
 const rows=tasks.map(([m,t],i)=>({m,t,i}))
 for(let m=span;m>=0;m-=30)rows.push({m,t:'Offer Buck’s Fizz or sparkling orange juice.',i:'fizz'+(span-m)})
 el('steps').innerHTML=rows.sort((a,b)=>b.m-a.m).map(({m,t,i})=>'<label><input type="checkbox" data-id="'+i+'" '+(done[i]?'checked':'')+'><b>'+clock(m)+'</b><span>'+t+'</span></label>').join('')

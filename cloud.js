@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'
-import {getAuth,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'
-import {getDatabase,ref,onValue,set,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js'
+import {getAuth,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signInAnonymously,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'
+import {getDatabase,ref,onValue,set,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js'
 
 const app=initializeApp({
  apiKey:'AIzaSyAUJtE_DFO6H87cnjjhNygz0n1Kam7evmk',
@@ -21,7 +21,7 @@ function update(){
  main.inert=!enabled
  for(const id of ['later','reset','target'])el(id).hidden=!ready
  el('later').disabled=el('reset').disabled=!enabled
- status.textContent=failure||(!ready?'Opening shared plan…':!connected?'Offline · waiting to reconnect':pending?'Saving…':'Live · '+auth.currentUser.email)
+ status.textContent=failure||(!ready?'Opening shared plan…':!connected?'Offline · waiting to reconnect':pending?'Saving…':'Live · '+(auth.currentUser.email||'Family guest'))
 }
 function write(request){
  pending++
@@ -41,6 +41,7 @@ function render(snapshot){
  })
  if(redraw)draw()
  applyChristmasColours()
+ form.hidden=true
  ready=true
  update()
 }
@@ -54,21 +55,58 @@ el('minutes').onchange=e=>{
  if(e.target.value&&e.target.validity.valid)write(set(ref(db,path+'/roast'),e.target.valueAsNumber))
  else e.target.value=roast
 }
+const form=document.createElement('form')
+form.hidden=true
+form.innerHTML='<p>Guest sign-in · Hint <b>who_is_best_son</b></p><input type="password" aria-label="Family password" required autocomplete="current-password" style="width: min(100%,240px);height:44px;font:inherit;padding:6px"> <button>Join as guest</button><p role="status"></p>'
+status.before(form)
+const info=form.lastChild
+form.onsubmit=async event=>{
+ event.preventDefault()
+ const input=form.querySelector('input')
+ const submit=form.querySelector('button')
+ if(submit.disabled)return
+ submit.disabled=true
+ try{
+  info.textContent='Checking family access…'
+  const hash=await familyKey(input.value)
+  input.value=''
+  const user=auth.currentUser || (await signInAnonymously(auth)).user
+  if(!user.isAnonymous)return
+  for(let i=0;i<12;i++){
+   const slot=ref(db,'guestAttempts/'+i)
+   try{await set(slot,user.uid+':'+hash)}
+   catch(error){if(error.code==='PERMISSION_DENIED')continue;throw error}
+   try{
+    await set(ref(db,'guestGrants/'+user.uid),{slot:i,issued:serverTimestamp()})
+   }catch(error){
+    if(error.code!=='PERMISSION_DENIED')throw error
+    info.textContent='Password incorrect. '+(11-i)+' of 12 shared attempts left.'
+    return
+   }
+   await set(slot,null)
+   location.reload()
+   return
+  }
+  info.textContent='Guest sign-in locked or not configured. Ask the organiser or use Google.'
+ }catch(error){info.textContent='Unable to sign in. '+(error.code||'Check your connection.')}
+ finally{submit.disabled=false}
+}
 onAuthStateChanged(auth,user=>{
+ form.hidden=!!user&&!user.isAnonymous
  stop()
  ready=false
  failure=''
  update()
- button.textContent=user?'Sign out':'Sign in with Google'
+ button.textContent=user?.isAnonymous?'Sign out of guest mode':user?'Sign out':'Sign in with Google'
  status.after(button)
  if(!user){
-  status.textContent='Shared family plan · Sign in with an approved Google account.'
+  status.textContent='Or sign in with an approved Google account.'
   return
  }
  const offConnection=onValue(ref(db,'.info/connected'),snap=>{connected=snap.val()===true;update()})
  const offData=onValue(ref(db,path),render,()=>{
   ready=false
-  failure='No access for '+user.email+'. Check the family access list and reload.'
+  failure=user.isAnonymous?'Enter the family password or sign out to use Google.':'No access for '+user.email+'. Check the family access list and reload.'
   update()
  })
  stop=()=>{offConnection();offData()}

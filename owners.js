@@ -31,7 +31,7 @@ function applyChristmasColours() {
   const colours = new Map()
   for (const row of document.querySelectorAll('#owners label')) {
     const name = row.querySelector('input').value.trim().toLowerCase()
-    const theme = ['wooz', 'mum', 'ollie'].includes(name) ? name : ''
+    const theme = ['wooz', 'mum', 'ollie', 'georgio'].includes(name) ? name : ''
     row.dataset.cook = theme
     colours.set(row.firstChild.textContent, theme)
   }
@@ -43,7 +43,7 @@ function applyChristmasColours() {
   }
 }
 const ownerList = document.getElementById('owners')
-ownerList.insertAdjacentHTML('beforebegin', '<div class="cook-key"><span data-cook="wooz">Wooz</span><span data-cook="mum">Mum</span><span data-cook="ollie">Ollie the Grinch</span></div>')
+ownerList.insertAdjacentHTML('beforebegin', '<div class="cook-key"><span data-cook="wooz">Wooz</span><span data-cook="mum">Mum</span><span data-cook="ollie">Ollie the Grinch</span><span data-cook="georgio">GEORGIO · Santa</span></div>')
 ownerList.addEventListener('input', applyChristmasColours)
 const observer = new MutationObserver(applyChristmasColours)
 observer.observe(ownerList, {childList:true})

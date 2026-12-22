@@ -33,7 +33,9 @@ function art(text){
  rect(0,0,32,24,dark);rect(0,21,32,3,'#985638')
  for(const x of [2,27]){rect(x,3,3,1,gold);rect(x+1,2,1,3,gold)}
  const veg=/pea|sprout/i.test(text)?'#87bf49':/cabbage/i.test(text)?'#b45c94':/carrot/i.test(text)?'#ff7827':gold
- if(/Fizz/i.test(text)){
+ if(/pigs in blankets|thickest sausage/i.test(text)){
+  rect(3,7,26,13,grey);rect(4,8,24,11,"#583433");for(let x=5;x<27;x+=6){rect(x,10,5,7,"#be5534");rect(x+1,9,3,9,"#ef9663");rect(x,12,5,3,"#ffe1b3");rect(x+1,13,3,1,red)}
+ }else if(/Fizz/i.test(text)){
   for(const x of [7,18]){rect(x,5,7,8,cream);rect(x+1,7,5,6,gold);rect(x+2,13,3,2,cream);rect(x+3,15,1,5,cream);rect(x,20,7,1,cream);rect(x+2,9,1,1,cream);rect(x+4,3,1,1,gold)}
  }else if(/slice|peel|chop|carv/i.test(text)){
   rect(3,17,26,4,'#dc9954');rect(6,8,14,5,grey);rect(20,8,8,3,red);rect(6,12,14,1,cream)
